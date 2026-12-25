@@ -2,6 +2,11 @@
 
 更新：2026-12-25
 
+**接手入口**　读完本页和 [PROTOCOL.md](PROTOCOL.md)，先看 [总计划、目标、进度和分工](PLAN.md)。要做师兄版对照，直接续写 [40 项功能矩阵](FEATURE_MATRIX.md)，其开头有全部材料位置。
+
+- 本机路径索引在 `D:\Desktop\hq-trace-shared-state\LOCAL_PATHS.md`。师兄插件分析在 `D:\Desktop\ds日常工作目录\师兄自动化内核-静态分析.md`。
+- 原始对照表在 `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\docs\功能对照-FLOW04-R01.csv`。旧表 B04 外置答题网页已由 HQ 取消，不作为功能缺口。
+
 ## 工作链
 
 - 项目：HQ Trace（取证 Agent 工作链，跑在 DeepSeek Harness / dsh 上）

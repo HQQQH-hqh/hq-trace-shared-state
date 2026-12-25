@@ -61,7 +61,8 @@
 
 ## 协作文件
 
-- 本机共享仓库为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。在它的上一级工作区可以找到 `AGENTS.md`。
+- 桌面工作副本为 `D:\Desktop\hq-trace-shared-state`。先读 `STATE.md`、`PROTOCOL.md` 和 `PLAN.md`。师兄版对照见 `FEATURE_MATRIX.md`，不用重新制表。
+- Codex 工作副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。两份仓库各有自己的 Git 历史与未提交内容。与上方 DSH 目录联接的情形不同，改动需经提交、推送和拉取才会在另一份显示。
 - 原生结果页的最新需求更正位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\FLOW04-R01-给DSH-仅保留原生结果页.txt`。核对原生界面时以此更正为准。
 - 经验学习研究稿位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\HQ-Trace-取证Agent的经验学习与验证.md`。经验审批状态以共享仓库为准。
 

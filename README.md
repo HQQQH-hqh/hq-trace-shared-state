@@ -1,14 +1,31 @@
-# HQ Trace 共享状态
+# HQ Trace 取证工作链
 
-HQ、dsh、GPT、Muse（小H）四方共享的工作链进化账本。状态存在文件里，不存在对话里。
+**目标**　在普通电脑和移动硬盘上，让 DSH 后台队员自动协作，尽快给出正确、有来源、可复核的答案。主对话保持可用，HQ 只需在原生结果页看进度。正确率优先，其次是速度，成本设上限。
 
-**接手顺序**　先读 [STATE.md](STATE.md) 和 [PROTOCOL.md](PROTOCOL.md)，再看 [取证插件交接说明](PLUGIN.md)。即使没有本机工程，也可以从这三份文件了解 HQ 最近在做什么、哪些能力已经验证、哪些任务正在交接。
+**接手顺序**　先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，再读 [总计划与阶段进度](PLAN.md)。本机共享仓库可从 `D:\Desktop\hq-trace-shared-state` 进入。
+
+**当前进度**　日常版 FLOW03 r12 保留。FLOW04-R01 在隔离宿主完成同源并行与自动收卷的合成短测。原生结果页改动已交 DSH，尚待新回执。经验准入有已复现缺口，未核得真实提分或提速。
+
+## 要找师兄的插件或做功能矩阵
+
+直接读 [已整理的 40 项功能对照](FEATURE_MATRIX.md)，再对照本机原件。A 至 D 是原版能力，E 是 HQ 改进与补充需求。无需重新搜盘或请 HQ 转发资料。
+
+| 材料 | HQ 电脑上的位置 |
+| --- | --- |
+| 本机路径总表 | `D:\Desktop\hq-trace-shared-state\LOCAL_PATHS.md` |
+| 师兄插件分析报告 | `D:\Desktop\ds日常工作目录\师兄自动化内核-静态分析.md` |
+| 师兄原版安装目录 | `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode` |
+| DSH 功能矩阵原表 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\docs\功能对照-FLOW04-R01.csv` |
+
+若当前副本缺文档，先检查 `git status -sb` 和 `git fetch origin main`。有未推送提交时可直接用 `git show origin/main:PLAN.md` 或 `git show origin/main:FEATURE_MATRIX.md` 查看远端内容，保留本地改动。不要用旧副本覆盖远端。
 
 ## 文件
 
 | 文件 | 用途 |
 |---|---|
 | [STATE.md](STATE.md) | 当前状态、工作版本、阻碍和待决事项。 |
+| [PLAN.md](PLAN.md) | 研发目的、历程、后续顺序、角色分工、完成条件与评估口径。 |
+| [FEATURE_MATRIX.md](FEATURE_MATRIX.md) | 原版与 HQ 对照，含本机分析报告位置、实测范围和待补差异。 |
 | [PLUGIN.md](PLUGIN.md) | 插件用途、近期改动、模块和工具、验收边界、下一步。仓库只收文字交接，运行包在本机。 |
 | [LOCAL_PATHS.md](LOCAL_PATHS.md) | Windows 本机路径索引。查师兄原版、HQ 日常版、FLOW04 工作副本、交付源码和工具位置。 |
 | `EXPERIENCE.jsonl` | 经验库，一行一条 JSON，带状态字段。 |
