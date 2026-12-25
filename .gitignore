@@ -1,0 +1,10 @@
+# 绝不入仓：证据、检材、密钥、真实比赛数据
+*.e01
+*.E01
+*.db
+*.sqlite
+*.key
+*.pem
+.env
+evidence/
+samples/
