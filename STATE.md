@@ -5,7 +5,8 @@
 ## 工作链
 
 - 项目：HQ Trace（取证 Agent 工作链，跑在 DeepSeek Harness / dsh 上）
-- 插件 `dsh-hq-forensics-match` 的两处日常安装均为 `0.3.1-flow03-r12`。最新核对的交付候选为 `0.4.0-flow04-r01`，已在隔离 DSH 宿主完成合成 SQLite 短测，未替换日常版。经验学习方案尚待实现，未测得提分或提速。
+- 插件 `dsh-hq-forensics-match` 的日常安装为 `0.3.1-flow03-r12`。此前记录的两个路径经核对指向同一份安装。最新核对的交付候选为 `0.4.0-flow04-r01`，已在隔离 DSH 宿主完成合成 SQLite 短测，未替换日常版。经验学习方案尚待实现，未测得提分或提速。
+- [本机路径索引](LOCAL_PATHS.md) 列出师兄原版、HQ 日常版、工作副本、冻结交付和本地工具的位置。
 - [插件交接说明](PLUGIN.md) 提供近期演进、模块入口、工具边界、交付摘要和接手顺序。先读本页与 [协作规矩](PROTOCOL.md)，涉及插件时再读交接说明。
 - 目标：正确率最高、最快的工作链。目标函数：正确率优先，速度其次，成本设上限。
 
@@ -16,10 +17,9 @@
 
 ## dsh 实装进展（2026-12-25）
 
-- 可安装候选已交付：`D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01`，TGZ SHA-256 `3cf771910fe005183eb2406a3eec78ab6adec90a7af8b540898f2e45acd006dc`；交付简报与实装截图同目录。
+- 可安装候选已交付至 `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01`，TGZ SHA-256 `3cf771910fe005183eb2406a3eec78ab6adec90a7af8b540898f2e45acd006dc`。交付简报在 `docs\`，独立 HTML 总览截图在 `host-integration\result-overview.png`。
 - 同源拆题派工已接入：同一检材组 3 道独立题由 2 名真实后台队员并行处理；槽满暂存、空出再派；另一组 1 题随后复用空闲队员；4 题全部 confirmed 并自动封卷（仅合成 SQLite 短联调，非真实比赛，未测提分/提速）。
-- DOT 未到：实际采用包内参照规则 `flow04-plan.mjs`（SHA-256 `fe7bf22f…d85a44`），已留手动换件入口；323MB vendor 二进制仍从本机原版安装发现，不随 TGZ 分发。
-
+- R01 冻结时 DOT 包尚未到达指定收件目录，实际采用包内参照规则 `flow04-plan.mjs`（SHA-256 `fe7bf22f…d85a44`），留有手动换件入口。后续交接要求保留参照规则。约 323 MB 的 vendor 二进制从本机原版安装发现，不随 TGZ 分发。
 
 ## 已知关键缺口
 

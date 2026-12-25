@@ -1,0 +1,68 @@
+# HQ Trace 本机路径索引
+
+2026-12-25 在 HQ 的 Windows 主机上核对。先读 [状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，功能分工见 [插件交接](PLUGIN.md)。有本机权限的 Agent 可从下表定位。云端 Agent 可用模块名和版本沟通，不能由此断定自己能读到本机文件。
+
+## 最常用的四个位置
+
+| 要做什么 | 直接打开 | 识别方法 |
+| --- | --- | --- |
+| 看师兄的原版插件 | `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode` | `@local/dsh-forensic-mode@0.2.8`。入口为根目录的 `index.js`、`client.js` |
+| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | `0.3.1-flow03-r12`。实际入口在 `r12\` 下 |
+| 找 FLOW04 工作副本 | `D:\Desktop\HQ-FLOW04-R01\work\candidate` | 可变的工程副本。接续开发先确认 DSH 当前工作版本，避免同时改写 |
+| 对照 FLOW04 已交付源码 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\build\package` | `0.4.0-flow04-r01`。实际入口在 `r16\` 下。此处保留作对照 |
+
+**两个路径指向同一份安装。** `%USERPROFILE%\.dsh` 是指向 `D:\dsh` 的 Windows 目录联接。两条路径下的原版插件和 HQ 插件分别核过目录与 `package.json` 的文件标识。不要把其中一个当作对方的备份。实际入口以各包 `package.json` 的 `exports` 为准。
+
+## 师兄版与 HQ 版怎么对照
+
+以下为每列根目录下的相对路径。以师兄原版和 FLOW04 已交付源码为例。
+
+| 想弄清的问题 | 师兄版 | HQ 的 FLOW04-R01 |
+| --- | --- | --- |
+| 预设如何启用团队和工具 | `cordis.patch.yml`、`index.js` | `r16\cordis.patch.yml`、`r16\index.js` |
+| 怎么在 DSH 会话里看结果和队员 | `client.js` | `r16\client.js` |
+| 共享线索如何发布 | `shared-clues.js` | `r16\shared-clues.js` |
+| 技能从哪里发现 | `skill-roots.cjs`、`skills\` | `r16\skill-roots.cjs`、`r16\skills\` |
+| HQ 新增的派工、封卷与经验检索 | 先对照上面的宿主入口 | `r16\match-control.js`、`r16\flow04-plan.mjs`、`r16\engine\wb.py`、`r16\flow02-experience.js` |
+
+本机已有两份原版分析，适合先看再定位源码。
+
+- `D:\Desktop\ds日常工作目录\师兄自动化内核-静态分析.md`
+- `D:\Desktop\ds日常工作目录\师兄-forensic-mode-工具面反馈.md`
+
+## 工具与技能
+
+原版随附工具根目录为 `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode\vendor`。以下为相对位置。
+
+| 组件 | 相对位置 |
+| --- | --- |
+| LovelyCarve CLI | `lovelycarve\win32-x64\lovelycarve-cli.exe` |
+| LovelyCarve 官方技能 | `lovelycarve\win32-x64\skills\lovelycarve-cli\SKILL.md` |
+| Linux 信息插件 | `lovelycarve\win32-x64\plugins\linuxinfo\plugin.toml` |
+| Volatility | `volatility\win32-x64\vol.exe` |
+| 流量分析 | `wireshark\win32-x64\capinfos.exe`、`wireshark\win32-x64\tshark.exe` |
+
+本机自定义技能目录为 `D:\dsh\forensic-mode\local-skills`。历史组件目录 `D:\Desktop\ds日常工作目录\FLOW02-work\vendor` 下可找到 `lovelymem\v2.5.0`、`lovelyspark\v0.5.2`、`starmem\v0.2.2` 和 `memprocfs\v5.19.7`。目录存在只说明文件可定位。运行时使用哪个版本、是否授权、是否完成真实调用，另看对应场次的组件状态和调用回执。
+
+## 验收、安装包和旧版本
+
+交付根目录为 `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01`。以下均相对该目录，包摘要见 [交接说明](PLUGIN.md)。
+
+| 用途 | 相对位置 |
+| --- | --- |
+| 本次交付范围与原版能力对照 | `docs\交付简报-FLOW04-R01.md`、`docs\功能对照-FLOW04-R01.csv` |
+| R01 合成联调的独立 HTML 总览截图，原生结果页仍待核对 | `host-integration\result-overview.png` |
+| 源码增量与派工参照 | `docs\source-r16-to-flow04.patch`、`tools\flow04-contract\reference.mjs` |
+| 调度测试记录 | `tests\flow04_contract.log`、`tests\flow04_dispatch.log` |
+| 候选安装包 | `candidate\dsh-hq-forensics-match-0.4.0-flow04-r01.tgz` |
+| 回退材料 | `docs\回退说明.md`、`rollback\dsh-hq-forensics-match-0.3.1-flow03-r12.tgz`、`rollback\dsh-hq-forensics-match-0.3.1-flow03-r16.tgz` |
+
+旧构建按版本保存在 `D:\Desktop\ds日常工作目录\FLOW03-R03-work\outputs`。要比较 FLOW04 与开发基线，选 `0.3.1-flow03-r16\build\package`。要比较与日常版本的区别，选 `0.3.1-flow03-r12\build\package`。
+
+## 协作文件
+
+- 本机共享仓库为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。在它的上一级工作区可以找到 `AGENTS.md`。
+- 原生结果页的最新需求更正位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\FLOW04-R01-给DSH-仅保留原生结果页.txt`。核对原生界面时以此更正为准。
+- 经验学习研究稿位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\HQ-Trace-取证Agent的经验学习与验证.md`。经验审批状态以共享仓库为准。
+
+路径中的 `%USERPROFILE%` 由当前 Windows 用户展开。PowerShell 可用 `[Environment]::ExpandEnvironmentVariables($path)` 展开后再以 `Test-Path -LiteralPath` 检查。换机器或更新版本后先核路径和清单，不要根据旧记录推断仍在使用。仓库公开，仅登记工程、工具和说明文档位置，检材、封卷、个人目录名、账号和密钥不入仓。
