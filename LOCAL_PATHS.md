@@ -2,7 +2,13 @@
 
 2026-12-25 在 HQ 的 Windows 主机上核对。先读 [状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，功能分工见 [插件交接](PLUGIN.md)。有本机权限的 Agent 可从下表定位。云端 Agent 可用模块名和版本沟通，不能由此断定自己能读到本机文件。
 
-## 最常用的四个位置
+## 常用位置
+
+2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
+
+- 当前源码在 `work\FLOW04-native\package\r16`，验证脚本在其外层 `work\FLOW04-native`。
+- [候选摘要](PLUGIN.md)对应本机 `outputs\HQ-Trace-FLOW04\Native-1`。内含 `dsh-hq-forensics-match-0.4.0-flow04-r01.native.1.tgz`、`README.md`、`native-results.png` 与 `SHA256SUMS.txt`。
+- DSH 网关调用入口为 `work\FLOW04-DSH-bridge\run.cjs`。备用模型线路只用合成材料。
 
 | 要做什么 | 直接打开 | 识别方法 |
 | --- | --- | --- |
@@ -51,7 +57,7 @@
 | 用途 | 相对位置 |
 | --- | --- |
 | 本次交付范围与原版能力对照 | `docs\交付简报-FLOW04-R01.md`、`docs\功能对照-FLOW04-R01.csv` |
-| R01 合成联调的独立 HTML 总览截图，原生结果页仍待核对 | `host-integration\result-overview.png` |
+| 冻结 R01 旧版独立页面截图，仅作历史对照 | `host-integration\result-overview.png` |
 | 源码增量与派工参照 | `docs\source-r16-to-flow04.patch`、`tools\flow04-contract\reference.mjs` |
 | 调度测试记录 | `tests\flow04_contract.log`、`tests\flow04_dispatch.log` |
 | 候选安装包 | `candidate\dsh-hq-forensics-match-0.4.0-flow04-r01.tgz` |
@@ -63,7 +69,7 @@
 
 - 桌面工作副本为 `D:\Desktop\hq-trace-shared-state`。先读 `STATE.md`、`PROTOCOL.md` 和 `PLAN.md`。师兄版对照见 `FEATURE_MATRIX.md`，不用重新制表。
 - Codex 工作副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。两份仓库各有自己的 Git 历史与未提交内容。与上方 DSH 目录联接的情形不同，改动需经提交、推送和拉取才会在另一份显示。
-- 原生结果页的最新需求更正位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\FLOW04-R01-给DSH-仅保留原生结果页.txt`。核对原生界面时以此更正为准。
+- 旧的原生界面要求已在 native.1 中实施。代码续接以本页上方源码目录为准。
 - 经验学习研究稿位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\HQ-Trace-取证Agent的经验学习与验证.md`。经验审批状态以共享仓库为准。
 
 路径中的 `%USERPROFILE%` 由当前 Windows 用户展开。PowerShell 可用 `[Environment]::ExpandEnvironmentVariables($path)` 展开后再以 `Test-Path -LiteralPath` 检查。换机器或更新版本后先核路径和清单，不要根据旧记录推断仍在使用。仓库公开，仅登记工程、工具和说明文档位置，检材、封卷、个人目录名、账号和密钥不入仓。
