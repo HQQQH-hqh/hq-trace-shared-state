@@ -6,7 +6,8 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-- 当前候选在 `work\FLOW04-learn-02\package\r16`，入口为 `flow04-learn.js`。复测用外层 `test-learn.mjs`。候选包和试验记录在 `outputs\HQ-Trace-FLOW04\Learn-02`，先读 `README.md`。独立 DSH 试验环境只用于合成材料。
+- 当前候选在 `work\FLOW04-learn-03\package\r16`，改动集中在 `flow04-learn.js` 和 `match-control.js`。外层 `test-learn.mjs` 用于离线短测。安装包与记录在 `outputs\HQ-Trace-FLOW04\Learn-03`。
+- learn.1 在 `work\FLOW04-learn-02\package\r16`，入口为 `flow04-learn.js`。复测用外层 `test-learn.mjs`。候选包和试验记录在 `outputs\HQ-Trace-FLOW04\Learn-02`，先读 `README.md`。独立 DSH 试验环境只用于合成材料。
 - 上版源码在 `work\FLOW04-native\package\r16`，验证脚本在其外层 `work\FLOW04-native`。
 - [上版摘要](PLUGIN.md)对应本机 `outputs\HQ-Trace-FLOW04\Native-1`。内含 `dsh-hq-forensics-match-0.4.0-flow04-r01.native.1.tgz`、`README.md`、`native-results.png` 与 `SHA256SUMS.txt`。
 - Learn-01 的合成试验与候选在 `work\FLOW04-learn-01`。实验记录位于 `outputs\HQ-Trace-FLOW04\Learn-01\README.md`。日常插件未加载这些方法。
@@ -15,7 +16,7 @@
 | 要做什么 | 直接打开 | 识别方法 |
 | --- | --- | --- |
 | 看师兄的原版插件 | `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode` | `@local/dsh-forensic-mode@0.2.8`。入口为根目录的 `index.js`、`client.js` |
-| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | `0.3.1-flow03-r12`。实际入口在 `r12\` 下 |
+| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | 盘上包为 `0.4.0-flow04-r01.learn.1`，入口 `r16/index.js`。宿主依赖声明有旧标识，实际加载待查 |
 | 找 FLOW04 工作副本 | `D:\Desktop\HQ-FLOW04-R01\work\candidate` | 可变的工程副本。接续开发先确认 DSH 当前工作版本，避免同时改写 |
 | 对照 FLOW04 已交付源码 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\build\package` | `0.4.0-flow04-r01`。实际入口在 `r16\` 下。此处保留作对照 |
 
