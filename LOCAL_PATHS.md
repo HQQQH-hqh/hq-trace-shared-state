@@ -6,7 +6,9 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-- 当前候选在 `work\FLOW04-learn-03\package\r16`，改动集中在 `flow04-learn.js` 和 `match-control.js`。外层 `test-learn.mjs` 用于离线短测。安装包与记录在 `outputs\HQ-Trace-FLOW04\Learn-03`。
+- 日常构建 `0.4.0-flow04-r01.learn.3` 的源码在 `work\FLOW04-learn-04\package`。安装记录、短测摘要和 TGZ 在 `outputs\HQ-Trace-FLOW04\Learn-04`。
+- 日常依赖固定指向 `D:\dsh\hq-releases\0.4.0-flow04-r01.learn.3` 下的 TGZ。保留此文件。该目录的 `rollback` 有替换前的 learn.1 程序与依赖记录，`receipt.json` 有前后摘要。回退前先核对是否有后续改动。不得用备份覆盖其他插件的新变更。
+- 旧候选 learn.2 在 `work\FLOW04-learn-03\package\r16`，改动集中在 `flow04-learn.js` 和 `match-control.js`。外层 `test-learn.mjs` 用于离线短测。安装包与记录在 `outputs\HQ-Trace-FLOW04\Learn-03`。
 - learn.1 在 `work\FLOW04-learn-02\package\r16`，入口为 `flow04-learn.js`。复测用外层 `test-learn.mjs`。候选包和试验记录在 `outputs\HQ-Trace-FLOW04\Learn-02`，先读 `README.md`。独立 DSH 试验环境只用于合成材料。
 - 上版源码在 `work\FLOW04-native\package\r16`，验证脚本在其外层 `work\FLOW04-native`。
 - [上版摘要](PLUGIN.md)对应本机 `outputs\HQ-Trace-FLOW04\Native-1`。内含 `dsh-hq-forensics-match-0.4.0-flow04-r01.native.1.tgz`、`README.md`、`native-results.png` 与 `SHA256SUMS.txt`。
@@ -16,7 +18,7 @@
 | 要做什么 | 直接打开 | 识别方法 |
 | --- | --- | --- |
 | 看师兄的原版插件 | `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode` | `@local/dsh-forensic-mode@0.2.8`。入口为根目录的 `index.js`、`client.js` |
-| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | 盘上包为 `0.4.0-flow04-r01.learn.1`，入口 `r16/index.js`。宿主依赖声明有旧标识，实际加载待查 |
+| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | 当前日常包为 `0.4.0-flow04-r01.learn.3`，入口 `r16/index.js`。已核实重启日志和依赖指向 |
 | 找 FLOW04 工作副本 | `D:\Desktop\HQ-FLOW04-R01\work\candidate` | 可变的工程副本。接续开发先确认 DSH 当前工作版本，避免同时改写 |
 | 对照 FLOW04 已交付源码 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\build\package` | `0.4.0-flow04-r01`。实际入口在 `r16\` 下。此处保留作对照 |
 
@@ -66,15 +68,15 @@
 | 候选安装包 | `candidate\dsh-hq-forensics-match-0.4.0-flow04-r01.tgz` |
 | 回退材料 | `docs\回退说明.md`、`rollback\dsh-hq-forensics-match-0.3.1-flow03-r12.tgz`、`rollback\dsh-hq-forensics-match-0.3.1-flow03-r16.tgz` |
 
-旧构建按版本保存在 `D:\Desktop\ds日常工作目录\FLOW03-R03-work\outputs`。要比较 FLOW04 与开发基线，选 `0.3.1-flow03-r16\build\package`。要比较与日常版本的区别，选 `0.3.1-flow03-r12\build\package`。
+旧构建按版本保存在 `D:\Desktop\ds日常工作目录\FLOW03-R03-work\outputs`。要比较 FLOW04 与开发基线，选 `0.3.1-flow03-r16\build\package`。要比较与当时旧日常版本的区别，选 `0.3.1-flow03-r12\build\package`。
 
 ## 协作文件
 
 - 桌面工作副本为 `D:\Desktop\hq-trace-shared-state`。先读 `STATE.md`、`PROTOCOL.md` 和 `PLAN.md`。师兄版对照见 `FEATURE_MATRIX.md`，不用重新制表。
 - Codex 工作副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。两份仓库各有自己的 Git 历史与未提交内容。与上方 DSH 目录联接的情形不同，改动需经提交、推送和拉取才会在另一份显示。
 - 旧的原生界面要求已在 native.1 中实施。代码续接以本页上方源码目录为准。
-- 最新开发目录为工作区 `work\FLOW04-stream\package`。相对 FLOW04-scope 的三文件差分在 `outputs\HQ-Trace-FLOW04\Transfer-01\scope-to-stream.patch`，SHA-256 为 `890a51a41ea5346c1c00a2acbae0f8dbd68a4b14e91fc4bca7c5129d7dd8184f`。同目录有报告和核分摘要。保留 learn.2 标签，未重新打包。`work\FLOW04-transfer` 保存合成配对与离线复算脚本，`work\FLOW04-empty` 和 `work\FLOW04-budget-check` 仅供定位空返回。上述测试目录均不上送。
-- 本机日常配置指向 `%USERPROFILE%\.dsh\hq-forensics-match\workbench-r06`。该机 `.dsh` 指向 `D:\dsh`。工作台的 `_match` 放根状态，`_match\methods` 按构建留复盘。工作台上一级 `_toolruns\calls.jsonl`、`_evidence\index.jsonl`、`trace.log` 已发现。12 月 26 日只看配置与目录时尚无日常复盘目录。实际场次须分开核对，路径存在不能证明已加载特定构建。
+- learn.3 打包前的开发目录为工作区 `work\FLOW04-stream\package`。相对 FLOW04-scope 的三文件差分在 `outputs\HQ-Trace-FLOW04\Transfer-01\scope-to-stream.patch`，SHA-256 为 `890a51a41ea5346c1c00a2acbae0f8dbd68a4b14e91fc4bca7c5129d7dd8184f`。同目录有报告和核分摘要。保留 learn.2 标签，未重新打包。`work\FLOW04-transfer` 保存合成配对与离线复算脚本，`work\FLOW04-empty` 和 `work\FLOW04-budget-check` 仅供定位空返回。上述测试目录均不上送。
+- 本机日常配置指向 `%USERPROFILE%\.dsh\hq-forensics-match\workbench-r06`。该机 `.dsh` 指向 `D:\dsh`。工作台的 `_match` 放根状态，`_match\methods` 按构建留复盘。工作台上一级 `_toolruns\calls.jsonl`、`_evidence\index.jsonl`、`trace.log` 已发现。安装前尚无日常复盘目录。learn.3 的实际启动版本可查 `trace.log` 中的 `已激活 build=` 行。实际场次须分开核对，路径存在不能证明已加载特定构建。
 - DSH 范围短测在工作区 `work\FLOW04-scope-live`，`audit.py` 只离线复核，`isolated` 是一次性合成环境，不上传。`outputs\HQ-Trace-FLOW04\Scope-DSH` 有测试说明和脱敏核对记录。当时的副本为 FLOW04-scope。
 - 经验研究开发副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\work\FLOW04-scope`，由 learn.2 衍生，未独立发版。源码在 `package\r16` 下，配套 `test-scope.mjs`。相同工作区 `outputs\HQ-Trace-FLOW04\Scope-probe` 留有复测说明、独立示例、检查结果和 `learn2-scope.patch`，差分 SHA-256 为 `41ac5c723935b87c03db5461f5ab95812535081283d61c2189a8e16d4c19efa9`。用 Learn-03 作冻结基线。
 - 经验学习研究稿位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\HQ-Trace-取证Agent的经验学习与验证.md`。经验审批状态以共享仓库为准。
