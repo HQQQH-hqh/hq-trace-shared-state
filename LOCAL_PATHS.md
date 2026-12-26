@@ -73,6 +73,7 @@
 - 桌面工作副本为 `D:\Desktop\hq-trace-shared-state`。先读 `STATE.md`、`PROTOCOL.md` 和 `PLAN.md`。师兄版对照见 `FEATURE_MATRIX.md`，不用重新制表。
 - Codex 工作副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\hq-trace-shared-state`。两份仓库各有自己的 Git 历史与未提交内容。与上方 DSH 目录联接的情形不同，改动需经提交、推送和拉取才会在另一份显示。
 - 旧的原生界面要求已在 native.1 中实施。代码续接以本页上方源码目录为准。
+- DSH 范围短测在工作区 `work\FLOW04-scope-live`，`audit.py` 只离线复核，`isolated` 是一次性合成环境，不上传。`outputs\HQ-Trace-FLOW04\Scope-DSH` 有测试说明和脱敏核对记录。开发仍以 FLOW04-scope 为准。
 - 经验研究开发副本为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\work\FLOW04-scope`，由 learn.2 衍生，未独立发版。源码在 `package\r16` 下，配套 `test-scope.mjs`。相同工作区 `outputs\HQ-Trace-FLOW04\Scope-probe` 留有复测说明、独立示例、检查结果和 `learn2-scope.patch`，差分 SHA-256 为 `41ac5c723935b87c03db5461f5ab95812535081283d61c2189a8e16d4c19efa9`。后续研发从这份源码接续，仍用 Learn-03 作冻结基线。
 - 经验学习研究稿位于 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2\outputs\HQ-Trace-FLOW04\HQ-Trace-取证Agent的经验学习与验证.md`。经验审批状态以共享仓库为准。
 
