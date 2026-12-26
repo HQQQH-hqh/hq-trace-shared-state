@@ -6,8 +6,9 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-- 当前源码在 `work\FLOW04-native\package\r16`，验证脚本在其外层 `work\FLOW04-native`。
-- [候选摘要](PLUGIN.md)对应本机 `outputs\HQ-Trace-FLOW04\Native-1`。内含 `dsh-hq-forensics-match-0.4.0-flow04-r01.native.1.tgz`、`README.md`、`native-results.png` 与 `SHA256SUMS.txt`。
+- 当前候选在 `work\FLOW04-learn-02\package\r16`，入口为 `flow04-learn.js`。复测用外层 `test-learn.mjs`。候选包和试验记录在 `outputs\HQ-Trace-FLOW04\Learn-02`，先读 `README.md`。独立 DSH 试验环境只用于合成材料。
+- 上版源码在 `work\FLOW04-native\package\r16`，验证脚本在其外层 `work\FLOW04-native`。
+- [上版摘要](PLUGIN.md)对应本机 `outputs\HQ-Trace-FLOW04\Native-1`。内含 `dsh-hq-forensics-match-0.4.0-flow04-r01.native.1.tgz`、`README.md`、`native-results.png` 与 `SHA256SUMS.txt`。
 - Learn-01 的合成试验与候选在 `work\FLOW04-learn-01`。实验记录位于 `outputs\HQ-Trace-FLOW04\Learn-01\README.md`。日常插件未加载这些方法。
 - DSH 网关调用入口为 `work\FLOW04-DSH-bridge\run.cjs`。备用模型线路只用合成材料。
 
