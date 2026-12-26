@@ -50,7 +50,7 @@ HQ 在 DSH 里选一次「HQ-取证」，交代题单和获准检材。真实后
 - **赛后提炼。** 触发条件见 [协议](PROTOCOL.md)。从已复核的纠错或稳定改进中提炼适用条件、动作、充分证据、反例、备选方法和工具版本。原题、答案和具体检材信息留在本机。
 - **下场使用。** 只从 HQ 批准且适用的版本中选择，每个决策点最多主动提示一条。记录是否看见、是否采用、是否帮助答对或节省资源。相反证据出现时缩小范围或停用。当前仓库的审批记录与插件运行库尚未确认自动同步。
 - **研究判断。** 参考 [女娲基座](https://github.com/N1nEmAn/nvwabase) 的外部交接、[ReasoningBank](https://github.com/google-research/reasoning-bank) 的成败经验提炼和 [Hermes](https://github.com/NousResearch/hermes-agent/blob/main/agent/background_review.py) 的后台技能修订。上述机制都是参考，取证收益需要本项目的对照数据支持。
-- **本轮增量。** 查阅 [CyberWarBench、AgentCL、SIR-Bench 和自我改进实现](LEARNING.md)。把数值与来源分开计，检验方法能否迁移、何时该拒绝复用、会不会干扰无关任务。已在开发副本实现前两类查询范围反例。跨来源效果待测。
+- **本轮增量。** 查阅 [CyberWarBench、AgentCL、SIR-Bench 和自我改进实现](LEARNING.md)。把数值与来源分开计，检验方法能否迁移、何时该拒绝复用、会不会干扰无关任务。已在开发副本实现查询范围反例。进一步在三份不同合成库上进行配对，候选提示未提高正确率。真实跨来源效果待测。
 
 ## 六、验证时看什么
 
