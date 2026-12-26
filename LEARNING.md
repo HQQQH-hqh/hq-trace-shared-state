@@ -87,3 +87,11 @@ learn.3 已装入日常 desktop。下列论文用于选择复核方法。此次�
 [ToolLLM](https://arxiv.org/abs/2307.16789) 与 [ToolBench 代码](https://github.com/OpenBMB/ToolBench)展示了工具调用的训练、检索和评估流程。[ToolACE](https://arxiv.org/abs/2409.00920)使用经过检查的合成对话训练函数调用模型。这些结果支持研究工具选择和参数生成，不能推算 HQ 的整套答题效果。[LoRA](https://arxiv.org/abs/2106.09685) 与 [PEFT](https://github.com/huggingface/peft)可供将来低成本适配使用。
 
 当前建议先找不同来源上反复暴露的同类错误。固定的参数限制、格式和输入就绪状态优先在工具层解决。需要语义判断、经常选错工具且简单改法仍无效时，才考虑小模型承担第一步。只用获准、已复核、按检材来源分组的样本，留出未见来源。先比现有插件与简单改法，再比较同一小模型微调前后。记录有依据的正确率、首条有效正确答案时间、总时间、调用成本及本机资源。无净收益就保留原流程。本次只作研究判断，未训练或切换模型，未改变审批状态。
+
+## 先把同场复用做对（2026-12-26 夜间）
+
+两名队员需要同一结果时，应共用本次运行的有效回执。另一场即使使用同一路径与同一条查询，也应单独记录来源。参考 [Go singleflight](https://github.com/golang/sync/blob/master/singleflight/singleflight.go) 按键合并在途调用，以及 [DataLoader](https://github.com/graphql/dataloader#caching-per-request) 按请求限定缓存的做法。此次只采用设计思路，没有新增依赖。
+
+[SQLite 的 WAL 说明](https://www.sqlite.org/wal.html)解释了伴随文件对已提交事务的影响，[非确定函数说明](https://www.sqlite.org/deterministic.html)列出相同输入可能返回不同值的情况。修订用文件元数据检查同路径变化，明确拒绝读取中发生可见变化的快照，常见显式随机、当前时间查询绕开缓存。元数据相同不能证明内容相同，视图也可能隐藏非确定函数。
+
+后续若重复输出确实造成推理等待，可参考 [The Complexity Trap](https://arxiv.org/abs/2508.21433) 与[配套代码](https://github.com/JetBrains-Research/the-complexity-trap)，先量同一队员重复接收的已读内容。该研究在软件工程任务上比较旧工具输出遮蔽与模型摘要。取证中需要保留原始回执和回读入口，不能据此截去另一名队员首次看到的证据。暂未改模型上下文。
