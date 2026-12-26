@@ -1,6 +1,6 @@
 # HQ Trace 取证插件交接说明
 
-核对日期为 2026-12-25。接手前先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)。本机 Agent 可查 [原版和 HQ 插件路径索引](LOCAL_PATHS.md)。仓库仅提供文字交接，不含安装包、检材、原始答卷、运行日志或本机配置。
+初核于 2026-12-25，次日补核交付清单和经验检索入口。接手前先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)。本机 Agent 可查 [原版和 HQ 插件路径索引](LOCAL_PATHS.md)。仓库仅提供文字交接，不含安装包、检材、原始答卷、运行日志或本机配置。
 
 ## 现在在做什么
 
@@ -39,6 +39,16 @@ HQ 正在把现成的取证工具接进 DeepSeek Harness（DSH）。用户在原
 | 经验 | `flow02-experience.js`、`flow02-kit.js` | `f02_experience` 提供检索和新增。日志、候选方法、获准方法分开管理。当前检索缺口见下文 |
 
 宿主接口可参考 [DSH Agent Teams](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/agent-team.md) 和 [DSH 界面扩展](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/slots.md)。本地交付使用的具体版本仍需单独核对。
+
+## 经验审批与检索为何脱节
+
+2026-12-26 静态核对了冻结候选 `0.4.0-flow04-r01` 的 `build/package/r16/`。以下行号只适用于这一构建。
+
+- `flow02-kit.js` 第 875–877 行把 `f02_experience` 的搜索请求交给 `searchExperience`，新增请求交给 `addExperience`。
+- `flow02-experience.js` 第 22–32 行读取本机 `methods.jsonl`。读取时筛选 `scope=general`，检索按内容匹配排序，未检查审批状态。第 34–38 行把新条目写为同一范围下的 `review_status=candidate`。这解释了[上次合成复核](EXPERIMENTS.md)为何能立即搜到候选。
+- 新增时的敏感内容检查只拼接标题和步骤。标签、适用条件、注意事项和来源均未经过这项检查。
+
+共享库使用 `status`，插件使用 `review_status`，内置方法另有 `curated` 标记。接手时要区分内置说明和跨场经验，明确核对方法 ID、修订号、HQ 批准记录和适用条件的方式。先检查资格，再计算相关性，避免高匹配的候选占满返回名额。此处记录待改要求，尚未改动插件。
 
 ## 工具能做到哪一步
 
