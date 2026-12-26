@@ -6,6 +6,7 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+- `work\FLOW04-night\sealed-integrated` 是未发布的第二份开发存档，含相对 learn.3 的完整差分，29 项清单 SHA-256 为 `add69a5e354bf1c59f210464bb588a5b66fc497ef7a00d49b66c3dc892e44e5a`。离线批查入口是 `work\FLOW04-night\audit.mjs`，只看复盘元数据。
 - 夜间开发副本在 `work\FLOW04-night\package`，与 learn.3 版本字符串相同，尚未发布。先读 `work\FLOW04-night\PROGRESS.md`。`sealed-first` 留存第一份差分、改动的四个模块、合成脚本与统计。26 项清单的 SHA-256 为 `88a888cc4472e1c9a028f72db6fe5270707b25995c6b3426157b48653e1ea5fd`。
 - 日常构建 `0.4.0-flow04-r01.learn.3` 的源码在 `work\FLOW04-learn-04\package`。安装记录、短测摘要和 TGZ 在 `outputs\HQ-Trace-FLOW04\Learn-04`。
 - 日常依赖固定指向 `D:\dsh\hq-releases\0.4.0-flow04-r01.learn.3` 下的 TGZ。保留此文件。该目录的 `rollback` 有替换前的 learn.1 程序与依赖记录，`receipt.json` 有前后摘要。回退前先核对是否有后续改动。不得用备份覆盖其他插件的新变更。
