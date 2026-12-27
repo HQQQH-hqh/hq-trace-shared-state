@@ -103,3 +103,13 @@ learn.3 已装入日常 desktop。下列论文用于选择复核方法。此次�
 可复现的反例是同一小表以不同条件读取三次，恰好都只有一行。旧逻辑只看快照和行列结果，误触发了重复取数复盘。开发副本改为让 SQLite 查询层提供本机摘要，只有同一次运行、同输入版本、相同 SQL、行数限制和模式的三次实际读取才可能触发该分支，仍要求同人、同题、完整结果和有效引用。旧记录缺摘要时保留原件，跳过这类提炼。不同写法即便语义相同也可能漏掉。
 
 复盘开始前以[Node 文件独占创建](https://nodejs.org/api/fs.html#file-system-flags)登记本场，参考 [Powertools 的进行中状态](https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/)。未取得最终回执时保留缺项。重开页面不会再次触发已登记的同一轮试验。一次试验内部原有的有限重试仍保留。没有推定远端是否完成，也不自动把中断当作成功。
+
+## GBrain 能帮我们记住什么（2026-12-27）
+
+根据 [Datawhale 原文](https://mp.weixin.qq.com/s/_LRc0KSfT8XGLVpCG2SLFg)核对了 [GBrain 仓库](https://github.com/garrytan/gbrain)和作者评测。GBrain 让多个助手通过 CLI 或 MCP 检索有出处的 Markdown 记录，能沿引用找回上下文。公开评测考察了如何利用历史资料回答问题，无法说明取证解题能提速多少，也没有证明模型本身在持续学习。
+
+- [LongMemEval-S](https://github.com/garrytan/gbrain-evals/blob/main/docs/benchmarks/2026-12-05-readme-refresh-v060806-longmemeval.md) 的 500 题开发集上，四个模型相较未重排的 Postgres 混合检索多答对 4.2 至 4.6 个百分点。另取 150 题与全文输入对照，检索节省了阅读成本，准确率低 1.33 至 3.33 个百分点。两组对照不能拼成一项收益。
+- [BEAM-10M](https://github.com/garrytan/gbrain-evals/blob/main/docs/benchmarks/2026-12-01-beam10m-agent.md) 的 Opus 5.5 对照中，跨会话推理得分高于文件搜索，20 道事件排序题得分却为 46.08%，文件搜索为 58.95%。对话评测没有验证检材时间线。
+- [作者更正](https://github.com/garrytan/gbrain/blob/master/docs/proof.md#5-planted-false-claims)撤回了将 23.3% 降至 7.3% 归为默认配置的说法，原测试有两项信任设置更严格。另一次含向量服务的测试中，GBrain 采信虚假陈述 22/200，对照 39/200。模型、工具和配置均有变化。
+
+给 HQ Trace 的研究建议是先让研发记录能从旧结论查到修订依据、适用版本和反例。比如发现某次计时只记录空类别发布时，保留原回执并关联更正，后续查首条有效记录时应能看到缺测。比赛中只按既有审批规则引用方法，事件先后仍回到本场原始记录核对。暂未安装或接入 GBrain，未改经验状态。
