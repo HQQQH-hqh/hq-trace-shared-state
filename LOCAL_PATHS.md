@@ -6,12 +6,17 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-27 10:56 日常安装核对（北京时间）**　HQ 已让 DSH 装新版。将下方日常目录与两份冻结 TGZ 比较，116 个包文件全部匹配 learn.4，与 learn.3 相差 13 项。检查只读，未动额外的工具和本地数据。下次维护先看以下两处，无需重复安装。
+
+1. `D:\dsh\profiles\desktop\package.json` 中 HQ 插件的依赖和同目录 `pnpm-lock.yaml` 当时仍固定到 learn.3。若未更新，重装依赖可能恢复旧版。目录内插件自己的 `package.json` 已为 learn.4。
+2. `D:\dsh\hq-forensics-match\trace.log` 显示 12 月 27 日 10:55:27 加载 learn.4，10:55:29 取证工具注册 17/17、工作台工具注册 9/9。按场次实际构建复核。工具数量相同不能区分这两版。原始日志留本机。
+
 - 2026-12-27 开发从 `work\FLOW04-learn-05\package` 接续。独立 DSH 位于同级 `isolated`，仅含本轮合成测试，进程已停。`all-checks.mjs` 做定向检查，`bench-memory.mjs` 对比答题提示检查，`tool-overhead.mjs` 和 `tool-phases.mjs` 实调 SQLite。按需批查用 `node work\FLOW04-learn-05\audit.mjs 工作台目录 10`，只读本机元数据。
-- 候选目录 `outputs\HQ-Trace-FLOW04\Learn-05`。先读 `README.md`，再看 `host.json`、`checks.json` 和计时文件。`dsh-hq-forensics-match-0.4.0-flow04-r01.learn.4.tgz` 为 1,069,512 字节，SHA-256 为 `4b61ee7d170279ea9ebcf8065c792794ecf8b2c57999ff0ca19dfe2b61df691c`。9 项清单 SHA-256 为 `fc86b8fc9c39d1faf3ec5ff4780cf991179b5397140935334f655d2fe3907f60`。日常仍为 learn.3。
+- 候选目录 `outputs\HQ-Trace-FLOW04\Learn-05`。先读 `README.md`，再看 `host.json`、`checks.json` 和计时文件。`dsh-hq-forensics-match-0.4.0-flow04-r01.learn.4.tgz` 为 1,069,512 字节，SHA-256 为 `4b61ee7d170279ea9ebcf8065c792794ecf8b2c57999ff0ca19dfe2b61df691c`。9 项清单 SHA-256 为 `fc86b8fc9c39d1faf3ec5ff4780cf991179b5397140935334f655d2fe3907f60`。随包报告记录安装前的状态。
 
 - `work\FLOW04-night\sealed-integrated` 是未发布的第二份开发存档，含相对 learn.3 的完整差分，29 项清单 SHA-256 为 `add69a5e354bf1c59f210464bb588a5b66fc497ef7a00d49b66c3dc892e44e5a`。离线批查入口是 `work\FLOW04-night\audit.mjs`，只看复盘元数据。
 - 夜间开发副本在 `work\FLOW04-night\package`，与 learn.3 版本字符串相同，尚未发布。先读 `work\FLOW04-night\PROGRESS.md`。`sealed-first` 留存第一份差分、改动的四个模块、合成脚本与统计。26 项清单的 SHA-256 为 `88a888cc4472e1c9a028f72db6fe5270707b25995c6b3426157b48653e1ea5fd`。
-- 日常构建 `0.4.0-flow04-r01.learn.3` 的源码在 `work\FLOW04-learn-04\package`。安装记录、短测摘要和 TGZ 在 `outputs\HQ-Trace-FLOW04\Learn-04`。
+- 对照构建 `0.4.0-flow04-r01.learn.3` 的源码在 `work\FLOW04-learn-04\package`。安装记录、短测摘要和 TGZ 在 `outputs\HQ-Trace-FLOW04\Learn-04`。
 - 日常依赖固定指向 `D:\dsh\hq-releases\0.4.0-flow04-r01.learn.3` 下的 TGZ。保留此文件。该目录的 `rollback` 有替换前的 learn.1 程序与依赖记录，`receipt.json` 有前后摘要。回退前先核对是否有后续改动。不得用备份覆盖其他插件的新变更。
 - 旧候选 learn.2 在 `work\FLOW04-learn-03\package\r16`，改动集中在 `flow04-learn.js` 和 `match-control.js`。外层 `test-learn.mjs` 用于离线短测。安装包与记录在 `outputs\HQ-Trace-FLOW04\Learn-03`。
 - learn.1 在 `work\FLOW04-learn-02\package\r16`，入口为 `flow04-learn.js`。复测用外层 `test-learn.mjs`。候选包和试验记录在 `outputs\HQ-Trace-FLOW04\Learn-02`，先读 `README.md`。独立 DSH 试验环境只用于合成材料。
@@ -23,7 +28,7 @@
 | 要做什么 | 直接打开 | 识别方法 |
 | --- | --- | --- |
 | 看师兄的原版插件 | `D:\dsh\profiles\desktop\node_modules\@local\dsh-forensic-mode` | `@local/dsh-forensic-mode@0.2.8`。入口为根目录的 `index.js`、`client.js` |
-| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | 当前日常包为 `0.4.0-flow04-r01.learn.3`，入口 `r16/index.js`。已核实重启日志和依赖指向 |
+| 看 HQ 日常安装版 | `D:\dsh\profiles\desktop\node_modules\dsh-hq-forensics-match` | 入口 `r16/index.js`。安装文件为 `0.4.0-flow04-r01.learn.4`，启动与依赖核对见上文 |
 | 找 FLOW04 工作副本 | `D:\Desktop\HQ-FLOW04-R01\work\candidate` | 可变的工程副本。接续开发先确认 DSH 当前工作版本，避免同时改写 |
 | 对照 FLOW04 已交付源码 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\build\package` | `0.4.0-flow04-r01`。实际入口在 `r16\` 下。此处保留作对照 |
 
