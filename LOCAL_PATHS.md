@@ -6,6 +6,11 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-28 Review-03 研发候选，未安装**
+
+- 第 50 项原包在 `outputs\HQ-Trace-FLOW04\Review-03`，版本 `0.4.0-flow04-r01.learn.7`，SHA-256 为 `63e51e896adba28cf1999f13f272d8a12eb9bfc074714e07c4bacaa8b126cd93`。同目录有说明、逐次汇总、核验记录和分离核分表的合成样本包。
+- 从 `work\FLOW04-review-03\package\r16` 接续。最终包在 `staging\final`，测试与结果见 `tests`、`results`。同工作目录 `staging\release` 与 `research` 仅为开发对照，不可当作最终包。真实对照与提交复核只留本机。
+
 **2026-12-27 Review-02 研发候选，未安装**
 
 - 第 49 项原包在 `outputs\HQ-Trace-FLOW04\Review-02`，版本 `0.4.0-flow04-r01.learn.6`，SHA-256 为 `4c3f73106f88308e6edc59d19170ed2a079b09b250f6cb23a8a4a6bf6cb31c4f`。查 `README.md`、`verification.json`、`SHA256SUMS.txt` 及合成小样本。不可混用同版本的早期试包。
