@@ -6,13 +6,18 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-**2026-12-27 Review-01 研发候选（尚未切换日常版）**
+**2026-12-27 Review-02 研发候选，未安装**
+
+- 第 49 项原包在 `outputs\HQ-Trace-FLOW04\Review-02`，版本 `0.4.0-flow04-r01.learn.6`，SHA-256 为 `4c3f73106f88308e6edc59d19170ed2a079b09b250f6cb23a8a4a6bf6cb31c4f`。查 `README.md`、`verification.json`、`SHA256SUMS.txt` 及合成小样本。不可混用同版本的早期试包。
+- 研发接续从 `work\FLOW04-review-02\package\r16` 开始。同级工作目录的 `tests`、`results`、`staging\release` 分别为试验、结果和冻结原包。实场留存和对照只供本机复核，禁止随包发布或入共享库。
+
+**2026-12-27 Review-01 历史候选，近期封卷可见 learn.5**
 
 - 第 48 项归档在 `outputs\HQ-Trace-FLOW04\Review-01`。先看 `README.md`、`verification.json` 和 `SHA256SUMS.txt`。同目录有两份空表和合成界面截图。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.5.tgz` 为 1,089,688 字节，SHA-256 为 `5fc83654aca2c516ccb5b7a9a802222ee1e33f72f2b53ee9f78d8aef8ac58a97`。只用该摘要识别最终包。
 - 研发副本在 `work\FLOW04-review-01\package\r16`，外层 `design.md` 记录试验分组与追加条件，`tests` 为复测脚本，`results` 为本机结果。最终包在 `staging\release`，`staging\test` 同版本字符串的早期测试包仅供回归追溯。隔离宿主已经退出。测试原始材料、配置和回执一律留本机。
 - 按需在解包根目录用 `node r16/review-cli.mjs --workbench "<工作台目录>" --recent 3` 只读汇总。旧档以当时留下的字段为准，未核分、无完整时点和无法归属的情况分列。
 
-**2026-12-27 10:56 日常安装核对（北京时间）**　HQ 已让 DSH 装新版。将下方日常目录与两份冻结 TGZ 比较，116 个包文件全部匹配 learn.4，与 learn.3 相差 13 项。Review-01 交付时复核，116 项仍与 learn.4 一致。检查只读，未动额外的工具和本地数据。下次维护先看以下两处，无需重复安装。
+**2026-12-27 10:56 日常安装核对（北京时间）**　HQ 已让 DSH 装新版。将下方日常目录与两份冻结 TGZ 比较，116 个包文件全部匹配 learn.4，与 learn.3 相差 13 项。Review-01 交付时复核，116 项仍与 learn.4 一致。检查只读，未动额外的工具和本地数据。下列两处仅记当时状况。HQ 后续自行更新，按要求不复查。
 
 1. `D:\dsh\profiles\desktop\package.json` 中 HQ 插件的依赖和同目录 `pnpm-lock.yaml` 当时仍固定到 learn.3。若未更新，重装依赖可能恢复旧版。目录内插件自己的 `package.json` 已为 learn.4。
 2. `D:\dsh\hq-forensics-match\trace.log` 显示 12 月 27 日 10:55:27 加载 learn.4，10:55:29 取证工具注册 17/17、工作台工具注册 9/9。按场次实际构建复核。工具数量相同不能区分这两版。原始日志留本机。
