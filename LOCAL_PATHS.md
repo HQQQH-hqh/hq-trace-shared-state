@@ -6,6 +6,9 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+- 2026-12-27 开发从 `work\FLOW04-learn-05\package` 接续。独立 DSH 位于同级 `isolated`，仅含本轮合成测试，进程已停。`all-checks.mjs` 做定向检查，`bench-memory.mjs` 对比答题提示检查，`tool-overhead.mjs` 和 `tool-phases.mjs` 实调 SQLite。按需批查用 `node work\FLOW04-learn-05\audit.mjs 工作台目录 10`，只读本机元数据。
+- 候选目录 `outputs\HQ-Trace-FLOW04\Learn-05`。先读 `README.md`，再看 `host.json`、`checks.json` 和计时文件。`dsh-hq-forensics-match-0.4.0-flow04-r01.learn.4.tgz` 为 1,069,512 字节，SHA-256 为 `4b61ee7d170279ea9ebcf8065c792794ecf8b2c57999ff0ca19dfe2b61df691c`。9 项清单 SHA-256 为 `fc86b8fc9c39d1faf3ec5ff4780cf991179b5397140935334f655d2fe3907f60`。日常仍为 learn.3。
+
 - `work\FLOW04-night\sealed-integrated` 是未发布的第二份开发存档，含相对 learn.3 的完整差分，29 项清单 SHA-256 为 `add69a5e354bf1c59f210464bb588a5b66fc497ef7a00d49b66c3dc892e44e5a`。离线批查入口是 `work\FLOW04-night\audit.mjs`，只看复盘元数据。
 - 夜间开发副本在 `work\FLOW04-night\package`，与 learn.3 版本字符串相同，尚未发布。先读 `work\FLOW04-night\PROGRESS.md`。`sealed-first` 留存第一份差分、改动的四个模块、合成脚本与统计。26 项清单的 SHA-256 为 `88a888cc4472e1c9a028f72db6fe5270707b25995c6b3426157b48653e1ea5fd`。
 - 日常构建 `0.4.0-flow04-r01.learn.3` 的源码在 `work\FLOW04-learn-04\package`。安装记录、短测摘要和 TGZ 在 `outputs\HQ-Trace-FLOW04\Learn-04`。
