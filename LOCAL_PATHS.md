@@ -6,7 +6,13 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-**2026-12-27 10:56 日常安装核对（北京时间）**　HQ 已让 DSH 装新版。将下方日常目录与两份冻结 TGZ 比较，116 个包文件全部匹配 learn.4，与 learn.3 相差 13 项。检查只读，未动额外的工具和本地数据。下次维护先看以下两处，无需重复安装。
+**2026-12-27 Review-01 研发候选（尚未切换日常版）**
+
+- 第 48 项归档在 `outputs\HQ-Trace-FLOW04\Review-01`。先看 `README.md`、`verification.json` 和 `SHA256SUMS.txt`。同目录有两份空表和合成界面截图。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.5.tgz` 为 1,089,688 字节，SHA-256 为 `5fc83654aca2c516ccb5b7a9a802222ee1e33f72f2b53ee9f78d8aef8ac58a97`。只用该摘要识别最终包。
+- 研发副本在 `work\FLOW04-review-01\package\r16`，外层 `design.md` 记录试验分组与追加条件，`tests` 为复测脚本，`results` 为本机结果。最终包在 `staging\release`，`staging\test` 同版本字符串的早期测试包仅供回归追溯。隔离宿主已经退出。测试原始材料、配置和回执一律留本机。
+- 按需在解包根目录用 `node r16/review-cli.mjs --workbench "<工作台目录>" --recent 3` 只读汇总。旧档以当时留下的字段为准，未核分、无完整时点和无法归属的情况分列。
+
+**2026-12-27 10:56 日常安装核对（北京时间）**　HQ 已让 DSH 装新版。将下方日常目录与两份冻结 TGZ 比较，116 个包文件全部匹配 learn.4，与 learn.3 相差 13 项。Review-01 交付时复核，116 项仍与 learn.4 一致。检查只读，未动额外的工具和本地数据。下次维护先看以下两处，无需重复安装。
 
 1. `D:\dsh\profiles\desktop\package.json` 中 HQ 插件的依赖和同目录 `pnpm-lock.yaml` 当时仍固定到 learn.3。若未更新，重装依赖可能恢复旧版。目录内插件自己的 `package.json` 已为 learn.4。
 2. `D:\dsh\hq-forensics-match\trace.log` 显示 12 月 27 日 10:55:27 加载 learn.4，10:55:29 取证工具注册 17/17、工作台工具注册 9/9。按场次实际构建复核。工具数量相同不能区分这两版。原始日志留本机。
