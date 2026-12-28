@@ -2,7 +2,9 @@
 
 ## 新对话从这里接手（2026-12-28，北京时间）
 
-**研发候选为 Review-03 `0.4.0-flow04-r01.learn.7`，第 50 项已验证归档，未装日常。** 见[本机索引](LOCAL_PATHS.md)。同版本工作副本按原包摘要区分。只有摘要前缀 `63e51e896adb` 的最终包用于交付。近期留存封卷标记为 learn.5。HQ 已自行处理 DSH 更新，按要求不再核验安装、重启或对齐依赖。早期提醒保留为历史。
+**日常 DSH 已加载 Review-03 `0.4.0-flow04-r01.learn.7`（2026-12-28 12:16 北京时间，DSH 按 HQ 指示更新并重启后核对）。** 两处安装目录各 116 个 `r16/` 载荷文件对原包逐文件 SHA-256 一致；原包 1,105,666 字节，SHA-256 `63e51e896adba28cf1999f13f272d8a12eb9bfc074714e07c4bacaa8b126cd93`。启动日志 `D:\dsh\hq-forensics-match\trace.log` 记录 `已激活 build=0.4.0-flow04-r01.learn.7`、取证工具 17/17、工作台工具 9/9、组件注册表 10/10，生效配置 `autoDispatch=true,maxWorkers=6`；旧 `r12/` 载荷保留。
+
+**依赖记录已对齐。** `D:\dsh\profiles\desktop\package.json`、`pnpm-lock.yaml`、`node_modules\.modules.yaml` 的 HQ 插件引用均已从 learn.5 改为 learn.7；tarball 在 `D:\dsh\hq-releases\0.4.0-flow04-r01.learn.7\`，锁文件 integrity `sha512-EM5NWu0lum5xi0ybIuZy8hGr2e6ZrDjeDEbARZdcS/GSXj74h0aLGrwsWnDRJcOQ4Oi+saMZ4u+2drgQf6yRgw==`。更新前 learn.5 安装与宿主记录备份在 `D:\Desktop\ds日常工作目录\plugin-updates\learn.7-20261228\rollback\`。原“第 50 项已验证归档，未装日常”的早间交接已被本条取代；早期提醒保留为历史。
 
 **P0 与 Learn 一起推进。** 明确冲突的事件与来源转待核，外部标注按提交版本在本机核对。修复场次名含中文和空格时跳过学习。分别查看有题号的回执、能绑定同题执行人的确认和规则触发。共享库共 3 条候选、0 条批准，只有 HQ 能批准。实际资料、场次统计和复核表均留本机。
 

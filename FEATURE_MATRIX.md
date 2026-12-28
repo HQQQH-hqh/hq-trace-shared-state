@@ -14,7 +14,7 @@
 | DSH 交付简报与实测边界 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\docs\交付简报-FLOW04-R01.md` |
 | 与本表对应的 HQ 源码 | `D:\Desktop\HQ-FLOW04-R01\delivery\0.4.0-flow04-r01\build\package\r16` |
 
-原版为 `@local/dsh-forensic-mode@0.2.8`，初始对照候选为 `0.4.0-flow04-r01`。初核时日常为 `0.3.1-flow03-r12`。2026-12-27 日常已加载 `0.4.0-flow04-r01.learn.4`，研发候选为 learn.5。下表「沿用」指开发基线 r16 的实现或记录。native.1 和 learn.5 的隔离验证按各自范围记录。
+原版为 `@local/dsh-forensic-mode@0.2.8`，初始对照候选为 `0.4.0-flow04-r01`。初核时日常为 `0.3.1-flow03-r12`；2026-12-27 曾加载 learn.4，2026-12-28 12:16 起日常已加载 `0.4.0-flow04-r01.learn.7`。下表「沿用」指开发基线 r16 的实现或记录。native.1 和 learn.5 的隔离验证按各自范围记录。
 
 ## 先理解自动化从哪里来
 
