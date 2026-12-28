@@ -6,7 +6,7 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-**2026-12-28 Review-04 候选 learn.8，仅隔离验证**
+**2026-12-28 Review-04 日常 learn.8，13:12 已见激活日志**
 
 - 第 51 项在 `outputs\HQ-Trace-FLOW04\Review-04`。安装原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.8.tgz`，1,111,621 字节，SHA-256 为 `d3d245ac906dc242c0f91b4a607370696d59ebbe3652ea9fd7995f01e12146a9`。另附说明、逐次汇总、合成复测材料、截图和核对记录。
 - 从 `work\FLOW04-review-04\package\r16` 接续。`staging\final` 为最终包，`tests`、`results` 和 `model` 用于本机核对。其他试包仅作对照。复测材料中答案与任务目录分开，已用过的材料仅用于回归。
