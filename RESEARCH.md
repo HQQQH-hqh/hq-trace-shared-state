@@ -1,0 +1,35 @@
+# HQ Trace　工具选型与研究依据
+
+2026-12-28　GPT 根据 HQ 要求整理。研发从当前问题出发，同时找现有工具的改进版和能更好完成该步骤的新工具。正文只写影响取舍的依据。复测数据见实验账本，未执行的选项保留为调研。
+
+## 怎样判断值得换
+
+- 从原始实现、发布说明、论文与勘误入手，也查同类新项目、跨平台实现和取证测试资料。记下查询日、版本或提交。比较现用版、同工具新版、其他工具和改用原生参数的成本。允许保留现状、只作补充或淘汰候选。
+- 先核对来源、时间精度、对象归属、漏项和误报。按任务列出必须保留的字段，值缺失与真实空值分开。直接读取、从已有索引查询、依赖另一款工具二次包装的成本分开。参考 [NIST CFTT](https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt) 的按功能设计测试思路，本项目自行复核。
+- 在同一获准样本及同等预算下，先独立核对回执与结果，再比较首个可靠答案、整段时间、读盘、峰值内存、部署大小、离线性、授权和维护。同步核对原生接入、版本识别及回退条件。只在有效范围内采用。调研不改日常版、安装依赖或经验状态。
+
+## 本轮选型　流量读取 T01
+
+基线取自 learn.8 第 51 项归档。上游在 [12 月 16 日公告](https://www.wireshark.org/news/20261216.html)列出 [Wireshark 4.6.11](https://www.wireshark.org/docs/relnotes/wireshark-4.6.11.html) 和 [5.0.1](https://www.wireshark.org/docs/relnotes/wireshark-5.0.1)。两者包含安全修订，应优先评估。只查了这两版的上游资料，未安装或实测。实际短测为登记的 4.6.9 与另一个已有的 4.6.10 程序。独立测试传入路径，不能由此认定插件已接纳其他摘要。
+
+| 接口 | 公开小样本 | 8,192 帧合成样本 | 合成样本进程峰值 | 能否支持完整基础字段 |
+|---|---:|---:|---:|---|
+| TShark 4.6.9 | 185.83 ms | 238.26 ms | 119.28 MiB | 本组均核实 |
+| TShark 4.6.10 | 171.11 ms | 205.13 ms | 99.12 MiB | 本组均核实，运行范围与上版重叠 |
+| [FPCAP Python 0.2.0](https://pypi.org/project/fpcap/0.2.0/) | 67.09 ms | 71.06 ms | 14.79 MiB | 可保留原长和捕获长。[公开接口](https://github.com/fpcap/fpcap-python)按微秒返回，5 个带纳秒尾数的时刻均有差异 |
+| [OctetRail 1.0.0](https://pypi.org/project/octetrail/1.0.0/) | 155.23 ms | 166.53 ms | 21.95 MiB | 使用精确时间选项时本组时间一致。所测 Python 迭代接口只给时间和捕获内容，不能直接核对原长和双接口归属 |
+
+计时只比较输出帧序号和捕获长度，每格 4 次交替启动取中位，含进程启动、读取和标准输出。Python 用迭代序号。峰值为约每 2 毫秒采样的子进程工作集峰值中位。完整核验另用公开 DHCP 样本和四份同源合成抓包，含截短帧、纳秒及两种时钟分辨率的接口。基础字段含帧序号、原始精度时间、线上原长、捕获长度和适用时的接口编号。没有比较协议解析、真实长读或整场用时。
+
+**取舍**　保留 TShark 核对原帧、时间与协议。仅为反复需要帧序号和长度的情形保留 FPCAP 备选。先看真实耗时占比，若还需再读全包取证，应将第二遍读取一起计时。OctetRail 目前仅作交叉参照。两款候选都未加入插件。下一次考虑工具更新时分别测试 4.6.11 与 5.x 的命令、字段及二进制身份，保留旧回执所用版本。
+
+**同时发现的插件问题**　[capinfos 手册](https://www.wireshark.org/docs/man-pages/capinfos.html)中 `-t` 只给类型，包数、文件大小和封装分别用 `-c -s -E`。[TShark 手册](https://www.wireshark.org/docs/man-pages/tshark.html)和 [4.6.11 源码](https://github.com/wireshark/wireshark/blob/v4.6.11/epan/print.c#L1997-L2013)的制表符写法为 `/t`，默认即制表符。旧帮助的字面反斜线写法会使表头误作数据。公开模式还会裁去首行开头空列。两个实测版本均复现。旧版临时用默认分隔符，首列选择 `frame.number`，核对首帧和原始输出。先前 G04 回归测试首列即帧号，未覆盖空首列。修订仅在独立副本验证。
+
+## 同步跟进的方向
+
+| 问题 | 直接依据与下一步 |
+|---|---|
+| P1 按检材分工 | [多代理协作研究 v3](https://arxiv.org/abs/2512.08296v3)区分可拆分任务与串行依赖。[Dask 2026.11.0](https://github.com/dask/distributed/blob/2026.11.0/distributed/stealing.py#L283-L392)在迁移前估算通信负担并等原执行者确认。[DSH 团队接口](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.md)区分队员状态与任务完成。保留同一来源负责人，只对尚未开工的独立来源比较排队、接续与重读成本。论文不能确定本机最佳人数。 |
+| P0 双表 | [Zhong 等的论文](https://aclanthology.org/2020.emnlp-main.29/)和[评测实现](https://github.com/taoyds/test-suite-sql-eval/blob/master/exec_eval.py#L67-L104)支持在不同数据上复算。原实现允许尝试交换列，HQ 题意要求指定顺序时仍严格查列序、列数及引用。 |
+| Learn | [EffectMem](https://aclanthology.org/2026.findings-emnlp.859/)将适用条件与实际执行效果分开检查。后续复核看工具版本与字段是否匹配，条件不满足时能否避免误引。缺失字段、精度丢失和范围不明都应列反例。论文场景不同，未赋予方法批准状态。 |
+| 其他取证工具 | [Volatility 3 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2)与登记版本一致。[MemProcFS 5.19](https://github.com/ufrisk/MemProcFS/releases/tag/v5.19)按具体构建另核。Windows 事件核查可对照 [Hayabusa 4.6.1](https://github.com/Yamato-Security/hayabusa/releases/tag/v4.6.1) 和 [Chainsaw 2.18.1](https://github.com/WithSecureOpenSource/chainsaw/releases/tag/v2.18.1)，先比能否回查原事件和漏报。历史页与 WAL 另看 [SQLite Dissect](https://github.com/dod-cyber-crime-center/sqlite-dissect) 与 [SQLeuth](https://github.com/ForensicatorFiles/SQLeuth)，历史痕迹和当前记录分开验证。这些备选均未实测。 |
