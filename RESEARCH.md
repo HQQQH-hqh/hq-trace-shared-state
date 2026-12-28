@@ -4,6 +4,15 @@
 
 ## 怎样判断值得换
 
+### 2026-12-28　Review-05 的具体选择
+
+- **证据归属**　[AttriMem v3](https://arxiv.org/abs/2607.21106v3) 研究记忆构建中的过程归因，[DeFA](https://arxiv.org/abs/2610.01256) 按步骤依赖定位失败。HQ 采用可直接核验的来源与提交关系，保留不确定的共享引用。参考 [OpenTelemetry 的关联定义](https://opentelemetry.io/docs/specs/otel/trace/api/#specifying-links)，区分有联系和有唯一归属。论文中的增益不外推至本插件。
+- **后台复盘**　参考 [LangMem 后台处理示例](https://github.com/langchain-ai/langmem/blob/main/docs/docs/background_quickstart.md) 的分工。封卷后复核按版本留存，同场限制模型试验次数。复测没有显示引入额外检索服务的收益，继续使用原生 DSH。
+- **事件查看**　对照 [Timesketch 20261014](https://github.com/google/timesketch/releases/tag/20261014) 和 [DuckDB v2.0.1](https://github.com/duckdb/duckdb/releases/tag/v2.0.1) 的[分行 JSON 读取能力](https://duckdb.org/docs/stable/data/json/loading_json)。大量离线跨场聚合可另测 DuckDB，独立时间线分析可另测 Timesketch。本轮测的是单场连续访问，现有运行时已能按需读取。未与上述工具实测排名，均未接入。
+- **流量**　按 [TShark 参数](https://www.wireshark.org/docs/man-pages/tshark.html) 和 [frame 字段定义](https://www.wireshark.org/docs/dfref/f/frame.html) 区分分隔符、输出表头、原始帧长和实抓长度。下方 T01 选型继续有效，修订已在 learn.9 验证。未将新版本公告当作兼容证明。
+
+### 每轮对照办法
+
 - 从原始实现、发布说明、论文与勘误入手，也查同类新项目、跨平台实现和取证测试资料。记下查询日、版本或提交。比较现用版、同工具新版、其他工具和改用原生参数的成本。允许保留现状、只作补充或淘汰候选。
 - 先核对来源、时间精度、对象归属、漏项和误报。按任务列出必须保留的字段，值缺失与真实空值分开。直接读取、从已有索引查询、依赖另一款工具二次包装的成本分开。参考 [NIST CFTT](https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt) 的按功能设计测试思路，本项目自行复核。
 - 在同一获准样本及同等预算下，先独立核对回执与结果，再比较首个可靠答案、整段时间、读盘、峰值内存、部署大小、离线性、授权和维护。同步核对原生接入、版本识别及回退条件。只在有效范围内采用。调研不改日常版、安装依赖或经验状态。
