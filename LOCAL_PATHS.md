@@ -6,11 +6,16 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-28 Review-04 候选 learn.8，仅隔离验证**
+
+- 第 51 项在 `outputs\HQ-Trace-FLOW04\Review-04`。安装原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.8.tgz`，1,111,621 字节，SHA-256 为 `d3d245ac906dc242c0f91b4a607370696d59ebbe3652ea9fd7995f01e12146a9`。另附说明、逐次汇总、合成复测材料、截图和核对记录。
+- 从 `work\FLOW04-review-04\package\r16` 接续。`staging\final` 为最终包，`tests`、`results` 和 `model` 用于本机核对。其他试包仅作对照。复测材料中答案与任务目录分开，已用过的材料仅用于回归。
+
 **2026-12-28 Review-03 候选已安装为日常版 learn.7**
 
 - 2026-12-28 12:16（北京时间）启动核对：HQ 指示更新并重启，日常两处安装目录各 116 个 `r16/` 载荷文件对归档原包逐文件 SHA-256 一致；`D:\dsh\hq-forensics-match\trace.log` 记录 `已激活 build=0.4.0-flow04-r01.learn.7`、取证工具 17/17、工作台工具 9/9、组件注册表 10/10，生效 `autoDispatch=true,maxWorkers=6`。宿主 `package.json`、`pnpm-lock.yaml`、`node_modules\.modules.yaml` 已对齐 learn.7；tarball 副本在 `D:\dsh\hq-releases\0.4.0-flow04-r01.learn.7\`。learn.5 安装及更新前宿主记录备份在 `D:\Desktop\ds日常工作目录\plugin-updates\learn.7-20261228\rollback\`，原 `r12/` 保留。
 - 第 50 项原包在 `outputs\HQ-Trace-FLOW04\Review-03`，版本 `0.4.0-flow04-r01.learn.7`，SHA-256 为 `63e51e896adba28cf1999f13f272d8a12eb9bfc074714e07c4bacaa8b126cd93`。同目录有说明、逐次汇总、核验记录和分离核分表的合成样本包。
-- 从 `work\FLOW04-review-03\package\r16` 接续。最终包在 `staging\final`，测试与结果见 `tests`、`results`。同工作目录 `staging\release` 与 `research` 仅为开发对照，不可当作最终包。真实对照与提交复核只留本机。
+- 日常基线源码在 `work\FLOW04-review-03\package\r16`。最终包在 `staging\final`，测试与结果见 `tests`、`results`。同工作目录 `staging\release` 与 `research` 仅为开发对照，不可当作最终包。真实对照与提交复核只留本机。
 
 **2026-12-27 Review-02 研发候选，未安装**
 
