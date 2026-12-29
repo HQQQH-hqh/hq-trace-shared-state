@@ -6,6 +6,8 @@
 
 ### 2026-12-29　Review-08 等待时间与替代工具
 
+补核 [SQLite 的表值 PRAGMA](https://www.sqlite.org/pragma.html#pragma_table_list) 与 [sqlite_schema 的字段定义](https://www.sqlite.org/schematab.html)。SQLite 3.37.0 起 table_list 能区分普通表、视图、虚表和影子表。在公开模式试验只传普通表和经过筛选的列名，不外发建表语句、样例值和默认值。table_info 不显示隐藏列和生成列。结果一律按局部结构解释，未列出不表示不存在，不能作为取数回执。旧引擎不可用时回到既有结构查询。
+
 [ICML 2024 LLMCompiler](https://proceedings.mlr.press/v235/kim24y.html)说明独立工具请求可以按依赖关系安排并行。对 HQ，两个调用可能已经同轮发出。按首段、收齐参数、工具回执、末轮分别量，不把并发区间相加。保留原生队员与同检材负责人，未另引入调度框架。
 
 核对 [Hayabusa 4.6.1](https://github.com/Yamato-Security/hayabusa/releases/tag/v4.6.1)、[Volatility 3 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2)、[ALEAPP](https://github.com/abrignoni/ALEAPP/releases/tag/v2026.5.1)、[iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1)、[Plaso](https://github.com/log2timeline/plaso/releases/tag/20261027)、[dissect.target 3.25.1](https://github.com/fox-it/dissect.target/releases/tag/3.25.1) 与 [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.6) 的发布页。仅为工具跟踪，未执行新引擎、未接管现场设备。当前测到的主要差异在模型提交阶段，替换磁盘或内存解析器须另做同一输入的证据对照。
