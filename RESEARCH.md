@@ -4,6 +4,12 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　DSH 首次返回与完整回查
+
+上游快照 `c66d095` 的[默认组合](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/bundle/base/cordis.patch.yml#L460)配置 12,500 个估计 token。[文本估算](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/llm/token-meter/src/estimate.ts#L13-L53)对单块用长度除以四上取整再加四。[溢出处理](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/spill/spill-policy/src/index.ts#L95-L119)在结果超过预算时保留首尾并提供本地路径。因而本机单文本上限为 49,984 个 UTF-16 单元，H17 已独立核对。只适用于当前输出类型和默认宿主条件。
+
+对照 [dsh-tool-output-budget](https://github.com/argszero/dsh-tool-output-budget) 的即时缩减与[观察屏蔽和摘要对照](https://arxiv.org/abs/2508.21433)。保留首尾适合一般日志，取证回执要能解析出原始行、来源与覆盖范围。现有工作台已保存原文，优先精确装页和整行预览，不新增宿主插件或摘要模型。软件工程任务的结果不能用于推算竞赛速度。
+
 ### 2026-12-29　长返回的边界
 
 核对 DSH 官方 [历史压缩说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/README.md)和[工具返回修剪说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-tool-result-pruner/README.md)。历史压缩、超长请求恢复和本轮工具刚返回时的长度要分开核对。官方默认的溢出恢复阈值不能直接用作本机请求发送前的限制。H12 直接用本机隔离进程和模拟传输核对首次进入请求的字节。
