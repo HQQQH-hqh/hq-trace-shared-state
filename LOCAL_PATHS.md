@@ -6,7 +6,13 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
-**2026-12-29 Review-07 最新交付 learn.11，第 54 项，HQ 已更新安装，另核激活**
+**2026-12-29 Review-08 交付 learn.12，第 55 项，未代装**
+
+- 源码 `work\FLOW04-review-08\package`，归档 `outputs\HQ-Trace-FLOW04\Review-08`。安装包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.12.tgz`，SHA-256 为 `42e3539df97c8530c63f2372d440252ead8267fdff5b292392b9bfee80211f59`。
+- `README.md` 说明 19 批对照、H09、H10 与三项离线复算。配对脚本读取 `复核材料.zip`，另解压内层包可独立核对安装包、复用判断和预算。两张原生页截图只用合成输入。
+- 本次对话输出 `HQ-Trace-Review-08-learn.12.zip` 共 16 个文件，SHA-256 为 `de1f6c36fed260231f7fba2ce5574d50133d7b3e5d805c393fb04d11474b4c78`。两次重建一致。
+
+**2026-12-29 Review-07 日常 learn.11，第 54 项，13:43 已见激活记录**
 
 - 接续源码 `work\FLOW04-review-07\package`。归档 `outputs\HQ-Trace-FLOW04\Review-07`，候选包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.11.tgz`。原包 SHA-256 为 `08af1a22b4ca8c4e7e154b09476f90f466298f346f42cfd5d41f9040aad4aa2b`。
 - 同目录有实测说明、原生页、两份逐次表和 `复核材料.zip`。在解压目录运行 `py -3.12 -I -B 离线复核.py` 可重算 G18 至 G21 及 H07 两批统计，无模型调用。只含合成材料。
