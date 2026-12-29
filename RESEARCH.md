@@ -4,6 +4,14 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　Review-08 等待时间与替代工具
+
+[ICML 2024 LLMCompiler](https://proceedings.mlr.press/v235/kim24y.html)说明独立工具请求可以按依赖关系安排并行。对 HQ，两个调用可能已经同轮发出。按首段、收齐参数、工具回执、末轮分别量，不把并发区间相加。保留原生队员与同检材负责人，未另引入调度框架。
+
+核对 [Hayabusa 4.6.1](https://github.com/Yamato-Security/hayabusa/releases/tag/v4.6.1)、[Volatility 3 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2)、[ALEAPP](https://github.com/abrignoni/ALEAPP/releases/tag/v2026.5.1)、[iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1)、[Plaso](https://github.com/log2timeline/plaso/releases/tag/20261027)、[dissect.target 3.25.1](https://github.com/fox-it/dissect.target/releases/tag/3.25.1) 与 [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.6) 的发布页。仅为工具跟踪，未执行新引擎、未接管现场设备。当前测到的主要差异在模型提交阶段，替换磁盘或内存解析器须另做同一输入的证据对照。
+
+轻量库另外看 [APSW 3.55.0.0](https://github.com/rogerbinns/apsw/releases/tag/3.55.0.0) 和 [DC3 SQLite Dissect](https://github.com/dod-cyber-crime-center/sqlite-dissect)。后者可追查 WAL 历史，单条已提交值查询与历史恢复分开处理。按 [SQLite 只读 WAL](https://www.sqlite.org/wal.html#read_only_databases) 和 [immutable 条件](https://www.sqlite.org/uri.html#uriimmutable)解释主库与伴随文件，冻结副本才允许针对性做 immutable 反例。未经核对不得把读取主库等同于当前提交视图。与本机只读命令行对照后，保留临时副本和短时复用连接的既有方案。
+
 ### 2026-12-29　Review-08 研究问题
 
 逐一核对 HQ 所提供综述中五篇预印本的标题和摘要。[Obs2Act](https://arxiv.org/abs/2612.40783)启发我们分开记录工具能力不足和决策失误。[对话反馈与专长](https://arxiv.org/abs/2612.41207)用于区分局部意见、程序与适用边界。[Skill-CoE](https://arxiv.org/abs/2612.36903)提示保留旧版本并做独立对照。[驾驶验证](https://arxiv.org/abs/2612.41273)仅借鉴有限预算下优先选择高信息量检查。[RIO](https://arxiv.org/abs/2612.39831)促使我们复核字段、实体、引用和实际来源之间的对应关系。以上均非 HQ 的取证成效证明。
