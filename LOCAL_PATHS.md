@@ -10,6 +10,7 @@
 
 - 接续源码 `work\FLOW04-review-07\package`。归档 `outputs\HQ-Trace-FLOW04\Review-07`，候选包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.11.tgz`。原包 SHA-256 为 `08af1a22b4ca8c4e7e154b09476f90f466298f346f42cfd5d41f9040aad4aa2b`。
 - 同目录有实测说明、原生页、两份逐次表和 `复核材料.zip`。在解压目录运行 `py -3.12 -I -B 离线复核.py` 可重算 G18 至 G21 及 H07 两批统计，无模型调用。只含合成材料。
+- H08 双表分段复算另放 `outputs\HQ-Trace-FLOW04\H08`。`复核.py` 用本地合成时间汇总重算，不触发服务。
 
 **2026-12-28 Review-06 日常 learn.10，第 53 项，21:46 已见激活日志**
 
