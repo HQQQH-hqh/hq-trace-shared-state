@@ -4,6 +4,23 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　Review-07 四类常用题与替代工具
+
+按已交付的材料决定入口。以下为本轮核对的版本与文档，只有服务器备选解析器做了单独运行对照。没有替换日常组件。
+
+| 范围 | 一手资料与可选工具 | 这一轮的取舍 |
+| --- | --- | --- |
+| 计算机 | [Windows 事件结构](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-systempropertiestype-complextype)分别定义 EventID 与 EventRecordID。[Chainsaw 2.18.1](https://github.com/WithSecureOpenSource/chainsaw/releases/tag/v2.18.1)和 [evtx 0.18.0](https://github.com/omerbenamram/evtx/releases/tag/v0.18.0)列作原始事件日志的对照工具。 | 区分事件类型与记录定位，保留通道、主机和提供程序。先测已知结构的合成事件 XML 与表。没有实测损坏 EVTX 的恢复能力。 |
+| 内存 | [Volatility 3 发布页 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2)，[Windows pslist 源码](https://volatility3.readthedocs.io/en/latest/_modules/volatility3/plugins/windows/pslist.html)列出 PID、PPID、创建和退出时间。[Linux 入口](https://volatility3.readthedocs.io/en/latest/volatility3.plugins.linux.pslist.html)独立。另有 [MemProcFS 5.19](https://github.com/ufrisk/MemProcFS/releases/tag/v5.19)。 | 文档页显示 2.29.0，和发布标签分开。先按系统与原始表头核对进程身份，用导出表时不调原始内存分析。未测大型镜像、分页文件或符号下载。 |
+| 手机 | [Android CallLog.Calls](https://developer.android.com/reference/android/provider/CallLog.Calls)中 DATE 和 LAST_MODIFIED 是毫秒，DURATION 为秒。另查 [ALEAPP 2026.5.1](https://github.com/abrignoni/ALEAPP/releases/tag/v2026.5.1)、[iLEAPP 2026.5.1](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1)。 | 已知库按原列查，完整备份另核平台、清单和应用版本。没有把 Android 时标套用到 iOS，也没有引入全套备份解析依赖。 |
+| 服务器 | [Apache 官方格式](https://httpd.apache.org/docs/2.4/mod/mod_log_config.html)说明内部重定向时 `%s` 是原始状态，`%>s` 是最终状态。[NGINX](https://nginx.org/en/docs/http/ngx_http_log_module.html)按实际日志模板解释。[GoAccess 1.13.1](https://goaccess.io/download)可另作整体统计。 | 用 [apachelogs 0.6.1](https://pypi.org/project/apachelogs/0.6.1/) 与 [指令定义](https://apachelogs.readthedocs.io/en/stable/directives.html)独立对照。三行合成日志按两套指令解析，字段逐行一致。`%s` 返回 status，显式 `%<s` 返回 original_status，`%>s` 返回 final_status。区分 `%b` 的短横和 `%B` 的零。没有格式依据时，不把普通 status 默认判成最终状态。 |
+
+跨平台选项查了 [dissect.target 3.25.1](https://github.com/fox-it/dissect.target/releases/tag/3.25.1) 和 [IPED 4.3.1](https://github.com/sepinf-inc/IPED/releases/tag/4.3.1)。在原始文件系统或跨库材料足以复测前，先保留为解析、复核备选。仅凭版本和功能目录无法判断处理更快或覆盖更好。
+
+文件摘要的十六进制字符长度按[微软算法标识](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers)、[MD5 输出说明](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.md5)与 [Python hexdigest 规则](https://docs.python.org/3/library/hashlib.html)核对。这里只检查已有结果的书写长度与格式。来源对象和原始值另核。
+
+[DFIR-Metric](https://arxiv.org/abs/2505.19973)提示分开评估任务理解与取证表现。[数字取证证据可靠性案例](https://arxiv.org/abs/2602.20202)和 [FActScore](https://arxiv.org/abs/2305.14251)促使我们把字段、对象、证据和正式答栏拆开核实。[有限预算下的截断推理](https://arxiv.org/abs/2610.25768)仅供实验设计参考。截断、完整返回与误判分列，本机模型的实际数据见[实验账本](EXPERIMENTS.md)。
+
 ### 2026-12-28　Review-05 的具体选择
 
 - **证据归属**　[AttriMem v3](https://arxiv.org/abs/2607.21106v3) 研究记忆构建中的过程归因，[DeFA](https://arxiv.org/abs/2610.01256) 按步骤依赖定位失败。HQ 采用可直接核验的来源与提交关系，保留不确定的共享引用。参考 [OpenTelemetry 的关联定义](https://opentelemetry.io/docs/specs/otel/trace/api/#specifying-links)，区分有联系和有唯一归属。论文中的增益不外推至本插件。
