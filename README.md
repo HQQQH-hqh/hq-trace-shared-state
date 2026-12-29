@@ -4,7 +4,7 @@
 
 **接手顺序**　先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，再读 [总计划与阶段进度](PLAN.md)。本机共享仓库可从 `D:\Desktop\hq-trace-shared-state` 进入。
 
-**2026-12-29 交接**　日常 DSH 已加载 `0.4.0-flow04-r01.learn.10`。候选 [Review-07 learn.11](PLUGIN.md) 已交付，分开核对计算机、内存、手机和服务器字段，未切换日常。见[接手状态](STATE.md)及[方法评估](LEARNING.md)。GPT 按需调用 DSH，只有 HQ 可批准经验。
+**2026-12-29 交接**　HQ 已安装 [Review-07 learn.11](PLUGIN.md)，日常运行按激活记录另核。Review-08 优先分析模型等待和复盘验证。只有 HQ 批准经验。
 
 ## 要找师兄的插件或做功能矩阵
 

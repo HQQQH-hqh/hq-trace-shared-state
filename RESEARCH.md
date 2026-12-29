@@ -4,6 +4,12 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　Review-08 研究问题
+
+逐一核对 HQ 所提供综述中五篇预印本的标题和摘要。[Obs2Act](https://arxiv.org/abs/2612.40783)启发我们分开记录工具能力不足和决策失误。[对话反馈与专长](https://arxiv.org/abs/2612.41207)用于区分局部意见、程序与适用边界。[Skill-CoE](https://arxiv.org/abs/2612.36903)提示保留旧版本并做独立对照。[驾驶验证](https://arxiv.org/abs/2612.41273)仅借鉴有限预算下优先选择高信息量检查。[RIO](https://arxiv.org/abs/2612.39831)促使我们复核字段、实体、引用和实际来源之间的对应关系。以上均非 HQ 的取证成效证明。
+
+参考 [API 时延优化](https://developers.openai.com/api/docs/guides/latency-optimization/)区分首个响应与整个请求。减少重复输出要同时检查主张、证据、误交和重试。另查 [DSPy 3.5.1](https://github.com/stanfordnlp/dspy/releases/tag/3.5.1)、[Prompt flow 1.17.1](https://github.com/microsoft/promptflow/releases/tag/promptflow_1.17.1) 的实验框架。先用现有隔离模型、真实回执和只读复算器做同预算比较，不为测时添加常驻依赖。
+
 ### 2026-12-29　Review-07 四类常用题与替代工具
 
 按已交付的材料决定入口。以下为本轮核对的版本与文档，只有服务器备选解析器做了单独运行对照。没有替换日常组件。
