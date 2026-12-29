@@ -4,6 +4,10 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　只在取得表名后提示范围
+
+核对 [SQLite PRAGMA 说明](https://www.sqlite.org/pragma.html#pragma_table_list)和 [SQLite 官方源码镜像 pragma.c](https://github.com/sqlite/sqlite/blob/master/src/pragma.c)。在公开模式做小范围隔离实验。按已经返回的名称对 main 使用带参数的 table_list，确认是普通表后再用 table_info。直接的 PRAGMA 可避免同名用户表干扰表值函数。只保留筛选过的普通列名，默认值、建表语句和数据不进入提示。列名不完整，不作不存在的证明，未通过对照前不改日常。
+
 ### 2026-12-29　Review-08 等待时间与替代工具
 
 补核 [SQLite 的表值 PRAGMA](https://www.sqlite.org/pragma.html#pragma_table_list) 与 [sqlite_schema 的字段定义](https://www.sqlite.org/schematab.html)。SQLite 3.37.0 起 table_list 能区分普通表、视图、虚表和影子表。在公开模式试验只传普通表和经过筛选的列名，不外发建表语句、样例值和默认值。table_info 不显示隐藏列和生成列。结果一律按局部结构解释，未列出不表示不存在，不能作为取数回执。旧引擎不可用时回到既有结构查询。
