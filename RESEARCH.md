@@ -4,6 +4,10 @@
 
 ## 怎样判断值得换
 
+### 2026-12-29　长返回的边界
+
+核对 DSH 官方 [历史压缩说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/README.md)和[工具返回修剪说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-tool-result-pruner/README.md)。历史压缩、超长请求恢复和本轮工具刚返回时的长度要分开核对。官方默认的溢出恢复阈值不能直接用作本机请求发送前的限制。H12 直接用本机隔离进程和模拟传输核对首次进入请求的字节。
+
 ### 2026-12-29　只在取得表名后提示范围
 
 核对 [SQLite PRAGMA 说明](https://www.sqlite.org/pragma.html#pragma_table_list)和 [SQLite 官方源码镜像 pragma.c](https://github.com/sqlite/sqlite/blob/master/src/pragma.c)。在公开模式做小范围隔离实验。按已经返回的名称对 main 使用带参数的 table_list，确认是普通表后再用 table_info。直接的 PRAGMA 可避免同名用户表干扰表值函数。只保留筛选过的普通列名，默认值、建表语句和数据不进入提示。列名不完整，不作不存在的证明，未通过对照前不改日常。
