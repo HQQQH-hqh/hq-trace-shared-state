@@ -8,6 +8,8 @@
 
 **2026-12-30 Review-12 交付 learn.16，第 59 项，未代装**
 
+- 交付后补充 `outputs\HQ-Trace-FLOW04\误拒复核与追测.html`，22,601 字节，SHA-256 `d625cd1ef7bcbb7e8f81e8f067fe3e0ca2c022a04de5a771ddd27e8f935c707a`。含 G62、G64 的差异与 G78、G79 补测。离线打开即可，不在第 59 项压缩包内。
+
 - 本轮工作副本 `work\FLOW04-review-12\package`。原包在 `outputs\HQ-Trace-FLOW04\Review-12`，文件 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.16.tgz`，1,165,357 字节，124 个文件，SHA-256 `0f7d6c3a268c13b8a39f6d299d7e00e0378da068a1fff6bc3ec271b708cf3ac1`。
 - 完整包 `outputs\HQ-Trace-FLOW04\HQ-Trace-Review-12-learn.16.zip`，44 个文件，1,326,903 字节，SHA-256 `1d1b42b1add92fae776d4811483024382c4c16395e5564f0b2ec7467882f98d6`。解压后运行 `python 离线复算.py`，可加 `--node`。只读本机交付件，不向模型重发。
 - `取证速查与时间差.html` 可按字段或来源查定义、正反例和同名字段差异。资料版 2026-12-30.3 与共享 JSON 一致。复算文件含完整预注册和封存摘要。G70 原始试验资料及封存副本在 `work\FLOW04-review-12\model\G70\original`，保留网址修正前的版本便于复算。
