@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.3",
   "purpose": "公开字段定义的合成辨析，各条含成立示例与错误推断。仅限离线核对，不参与召回。",
   "pairs": [
     {
@@ -206,6 +206,186 @@
       "id": "common.row",
       "example": "SQLite 普通 rowid 表的 INTEGER PRIMARY KEY 可以作为 rowid 的别名。",
       "counterexample": "两个不同快照里行号相同，即可断定始终是同一笔业务。"
+    },
+    {
+      "id": "pc.clock",
+      "example": "某次 4616 中新时间早于原时间，表示系统时钟在此被调早。",
+      "counterexample": "4616 里的两个时刻相差七分钟，说明校时程序运行了七分钟。"
+    },
+    {
+      "id": "pc.logoff",
+      "example": "同一主机同次启动内，一次交互注销可能先有 4647，后有 4634。",
+      "counterexample": "只见 4647 就可确定对应会话在该时刻已经结束。"
+    },
+    {
+      "id": "pc.usnref",
+      "example": "一条文件的 USN 记录里，ParentFileReferenceNumber 指向父目录。",
+      "counterexample": "只用一条 USN 的 FileName 就能确定当时包含卷名的完整路径。"
+    },
+    {
+      "id": "pc.rename",
+      "example": "改名涉及的旧名和新名记录可能对应同一个对象。",
+      "counterexample": "同一卷相邻出现旧名和新名标志，两条就一定配对成功。"
+    },
+    {
+      "id": "pc.reason",
+      "example": "关闭记录中可以同时保留之前的覆盖写入标志。",
+      "counterexample": "一条关闭记录只有一个覆盖标志，证明打开期间仅发生一次写入。"
+    },
+    {
+      "id": "pc.usnname",
+      "example": "USN 的 FileNameLength 为十六，表示文件名占十六字节。",
+      "counterexample": "读 USN 文件名时一直向后找到空字符即可，无须看名称长度。"
+    },
+    {
+      "id": "pc.basic",
+      "example": "文件更名可导致元数据变化，即便正文没有改写。",
+      "counterexample": "FILE_BASIC_INFO 中 ChangeTime 更新就能断言数据流被重写。"
+    },
+    {
+      "id": "pc.link",
+      "example": "快捷方式头里的创建时间指向链接目标的创建信息。",
+      "counterexample": "只看快捷方式头中的 FileSize 就能还原任意大小目标的完整字节数。"
+    },
+    {
+      "id": "mem.pscounts",
+      "example": "pslist 的 Threads 来自进程的活动线程计数。",
+      "counterexample": "pslist 中 SessionId 与安全日志的登录标识数值相同就足以证明同一登录。"
+    },
+    {
+      "id": "mem.map",
+      "example": "memmap 的导出偏移可以从零开始，即使首段虚拟地址非零。",
+      "counterexample": "看到 memmap 的 Offset in File 栏就能证明相应进程文件已成功导出。"
+    },
+    {
+      "id": "mem.module",
+      "example": "较早的 Windows 版本可在 dlllist 中有模块而没有适用的装入时刻。",
+      "counterexample": "LoadTime 无法读取表示模块一定从未载入。"
+    },
+    {
+      "id": "mem.sessions",
+      "example": "sessions 展示的域名可能来自进程环境变量。",
+      "counterexample": "内存会话里的环境用户名单独就足以确定键盘操作者。"
+    },
+    {
+      "id": "mem.absent",
+      "example": "解析失败与字段不适用是两种不同的状态。",
+      "counterexample": "把不可读的值统一换成零再计算平均值不会影响结果。"
+    },
+    {
+      "id": "mem.timeline",
+      "example": "同一插件同一说明的创建时间和修改时间可以显示在同一行。",
+      "counterexample": "timeliner 导出的行数总是等于所有插件原始时间事件的总数。"
+    },
+    {
+      "id": "phone.pending",
+      "example": "IS_PENDING 可表示媒体仍在由所属应用写入。",
+      "counterexample": "只要 IS_TRASHED 为一就可判定文件内容已经永久清除。"
+    },
+    {
+      "id": "phone.expiry",
+      "example": "DATE_EXPIRES 标明预定到期时刻，单位是秒。",
+      "counterexample": "DATE_EXPIRES 精确记录文件内容被实际清除的那一瞬间。"
+    },
+    {
+      "id": "phone.generation",
+      "example": "同卷且整体版本一致时可以用媒体代数辨别条目变化。",
+      "counterexample": "两个 GENERATION_MODIFIED 值相差十，说明两次修改正好相隔十秒。"
+    },
+    {
+      "id": "phone.relative",
+      "example": "两个存储卷可以各自包含相同的媒体相对目录。",
+      "counterexample": "RELATIVE_PATH 单独就能确定设备上唯一的绝对文件位置。"
+    },
+    {
+      "id": "phone.medialength",
+      "example": "媒体库 DURATION 为三千，按该列单位折合三秒。",
+      "counterexample": "媒体库与通话表的 DURATION 都以秒计。"
+    },
+    {
+      "id": "phone.external",
+      "example": "当前手机可以记录一通实际由其他设备接听的来电。",
+      "counterexample": "通话记录为 ANSWERED_EXTERNALLY_TYPE 就能确认是本机接起。"
+    },
+    {
+      "id": "phone.document",
+      "example": "Document 的 COLUMN_SIZE 为零和该列为空应区别处理。",
+      "counterexample": "Document 的 COLUMN_LAST_MODIFIED 按 Unix 秒保存。"
+    },
+    {
+      "id": "phone.activity",
+      "example": "某个活动出现 ACTIVITY_STOPPED 可以指示界面已不可见。",
+      "counterexample": "一条 ACTIVITY_RESUMED 足以断定当时用户亲手点击了某个按钮。"
+    },
+    {
+      "id": "server.boot",
+      "example": "同一来源主机两次重启后的日志可以带有不同的启动标识。",
+      "counterexample": "只要 _MACHINE_ID 相同就可以直接把任意两条单调时间戳相减计算间隔。"
+    },
+    {
+      "id": "server.syslogpid",
+      "example": "journal 中 SYSLOG_PID 与 _PID 的记录来源可能不同。",
+      "counterexample": "SYSLOG_PID 与 _PID 都保证由日志服务按相同方式核验。"
+    },
+    {
+      "id": "server.jexport",
+      "example": "默认 JSON 导出时，过长的日志字段可能显示为 null。",
+      "counterexample": "journalctl 导出的任意数组都表示原日志中同名字段出现了多次。"
+    },
+    {
+      "id": "server.quality",
+      "example": "tzKnown 与 isSynced 分别表示时区掌握情况和时钟同步情况。",
+      "counterexample": "tzKnown 为一即可保证发件主机的系统时间已经对准可信时源。"
+    },
+    {
+      "id": "server.iis",
+      "example": "IIS 的 W3C 日志可以按当地午夜换文件，同时用 UTC 记请求时刻。",
+      "counterexample": "启用 localTimeRollover 会把 W3C 文件中的请求时间一并改为当地时间。"
+    },
+    {
+      "id": "server.apachetime",
+      "example": "Apache 日志的 begin 和 end 可让同一请求输出两个不同时间点。",
+      "counterexample": "Apache 的小写 %t 直接给出这次请求耗费的秒数。"
+    },
+    {
+      "id": "net.delta",
+      "example": "过滤掉中间一帧后，显示间隔可能包含多个捕获间隔。",
+      "counterexample": "显示过滤后 frame.time_delta 一定相对上一个仍在显示的帧。"
+    },
+    {
+      "id": "net.precision",
+      "example": "保存在微秒分辨率文件中的时刻可以被界面显示成更多小数位。",
+      "counterexample": "将抓包文件从纳秒格式转为微秒格式后一定能完整还原每一纳秒尾数。"
+    },
+    {
+      "id": "common.count",
+      "example": "一组中只有两行且一行的 X 为空值，count(X) 可为一而总行数为二。",
+      "counterexample": "count(DISTINCT X) 一定把 NULL 算作一个独立对象。"
+    },
+    {
+      "id": "common.many",
+      "example": "同一父记录匹配三条子记录时，直接累计父表金额可能重复三次。",
+      "counterexample": "按金额做 SUM(DISTINCT) 总能修正一对多连接后的订单总额。"
+    },
+    {
+      "id": "common.left",
+      "example": "要保留没有合格明细的主记录，可在左连接匹配阶段限制明细类型。",
+      "counterexample": "左连接的右侧等值过滤条件在 ON 和 WHERE 之间移动永远不改变结果。"
+    },
+    {
+      "id": "common.notin",
+      "example": "右侧只含数值一和空值时，数值二做 NOT IN 可得到未知结果。",
+      "counterexample": "排除列表中多一个 NULL 时，只要左值不等于列表内的已知数就一定被保留。"
+    },
+    {
+      "id": "common.tie",
+      "example": "同组内两条记录时间戳相同，只看最大时刻可能无法确定唯一事件。",
+      "counterexample": "仅按时间倒序限制一行能保证每次都选到并列事件中真实最晚的那条。"
+    },
+    {
+      "id": "common.concat",
+      "example": "同组包含两项文本和一个空值时，group_concat 可以只连接两项文本。",
+      "counterexample": "在外层对各组排序就足以保证每个组内部按发生时间拼接。"
     }
   ]
 }

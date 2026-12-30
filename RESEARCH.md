@@ -4,6 +4,16 @@
 
 ## 怎样判断值得换
 
+### 2026-12-30　误拒、字段查阅与替代工具
+
+[经验跟随研究](https://arxiv.org/abs/2505.16067)讨论错误经验累积与不适用经验，另有[子任务迁移研究](https://arxiv.org/abs/2608.20274)比较不同的归纳粒度。对照 [DSPy 的筛选实现](https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/bootstrap.py)，本轮选择自己复算事实、盲测后再展示候选。把整段经验放入新题可能增加无关条件，具体影响见 G64 至 G69。只用于提出可反驳的假设。
+
+[LLMCompiler](https://proceedings.mlr.press/v235/kim24y.html) 将调用依赖与可并行步骤分开处理。G72 与 G73 表明现有 DSH 已可同轮提出数次独立查阅。新入口减少工具次数时仍可能增加模型轮次。保留原有入口说明，不加协调模型。
+
+[Volatility 3](https://github.com/volatilityfoundation/volatility3/releases) 本轮按 2.28.2 版本的 [memmap](https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/memmap.html) 和 [timeliner](https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/timeliner.html) 等六处核对映射与合并边界。[MemProcFS 5.19](https://github.com/ufrisk/MemProcFS/releases) 可作为另一实现复核对象，尚未用同源映像证实收益。手机对照 [iLEAPP](https://github.com/abrignoni/iLEAPP/releases) 与 [ALEAPP](https://github.com/abrignoni/ALEAPP/releases) v2026.5.2，先用 [Android 官方媒体列](https://developer.android.com/reference/android/provider/MediaStore.MediaColumns)和[通话列](https://developer.android.com/reference/android/provider/CallLog.Calls)明确同名字段单位。应用或导出器自己的列还要回查其实现。
+
+[Plaso 20261229](https://github.com/log2timeline/plaso/releases) 标记为预发布，暂不替换现有时间线工具。[SOLVE-IT](https://github.com/SOLVE-IT-DF/solve-it) 的技术和错误来源分类可供建立反例时参考，未整体导入知识库。另查 [SQLite 3.55.0](https://www.sqlite.org/releaselog/3_55_0.html) 和 [DuckDB 2.0.1](https://github.com/duckdb/duckdb/releases)。H40 先针对本机 SQLite 3.49.1、3.53.4，依据[连接规则](https://www.sqlite.org/lang_select.html)、[聚合](https://www.sqlite.org/lang_aggfunc.html)和[空值语义](https://www.sqlite.org/lang_expr.html)查错。更换执行引擎不能自动消除关联口径错误，两种新版本均未部署。
+
 ### 2026-12-30　原生会话历史复核
 
 本机 Python 3.12 已有 python-zstandard 0.25.0。参照[增量解压接口](https://python-zstandard.readthedocs.io/en/latest/decompressor.html)和 [Python 3.14 起的标准库接口](https://docs.python.org/3/library/compression.zstd.html)。合成截断样本中原有流式读取可只返回完好的前半段。H29 改为逐帧检查 eof 并处理 unused_data，不新增插件依赖。当前实测环境为 Python 3.12，未声称标准库路径已实测。

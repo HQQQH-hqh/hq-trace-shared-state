@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.3",
   "domains": {
     "pc": "计算机",
     "mem": "内存",
@@ -471,6 +471,411 @@
       "refs": [
         "row"
       ]
+    },
+    {
+      "id": "pc.clock",
+      "domain": "计算机",
+      "title": "Windows 系统时钟调整",
+      "terms": "4616 PreviousTime NewTime 系统时间变更 时钟回拨",
+      "definition": "安全事件 4616 的 PreviousTime 与 NewTime 是系统时间变更前后的 UTC 时刻。二者相减表示有方向的时钟跳变。",
+      "boundary": "回拨可能使相邻记录的墙上时间倒序。跳变量不能当任务用时，事件本身也不说明调整的意图。",
+      "refs": [
+        "clockChange"
+      ]
+    },
+    {
+      "id": "pc.logoff",
+      "domain": "计算机",
+      "title": "发起注销与会话结束",
+      "terms": "4634 4647 TargetLogonId LogonId 注销 会话结束",
+      "definition": "安全事件 4647 表示用户发起注销，4634 表示登录会话已结束。用登录标识关联 4624 时，还要限定计算机和两次重启之间的区间。",
+      "boundary": "发起和结束可分别记载。同一标识在重启后或另一台主机上可能另有所指。",
+      "refs": [
+        "initiated",
+        "ended",
+        "login"
+      ]
+    },
+    {
+      "id": "pc.usnref",
+      "domain": "计算机",
+      "title": "USN 记录中的对象与父目录",
+      "terms": "USN_RECORD_V2 FileReferenceNumber ParentFileReferenceNumber 父目录号 文件引用号",
+      "definition": "在 USN_RECORD_V2 中，FileReferenceNumber 指向记录涉及的文件或目录，ParentFileReferenceNumber 指向其所在目录。FileName 提供记录里的名称。",
+      "boundary": "父目录号与名称可协助重建路径。跨卷相同编号不能直接合并，拼接历史路径还需当时的目录关系。",
+      "refs": [
+        "usn"
+      ]
+    },
+    {
+      "id": "pc.rename",
+      "domain": "计算机",
+      "title": "USN 旧名与新名",
+      "terms": "USN_REASON_RENAME_OLD_NAME USN_REASON_RENAME_NEW_NAME USN重命名 移动记录",
+      "definition": "USN 变更日志可分别记录文件改名或移动前的旧名称与旧父目录、操作后的新名称与新父目录。",
+      "boundary": "两条名称记录可能属于同一文件的一次操作。配对要核对卷、文件引用号、顺序和父目录，不能只看相邻或同名。",
+      "refs": [
+        "usn"
+      ]
+    },
+    {
+      "id": "pc.reason",
+      "domain": "计算机",
+      "title": "USN 变更原因与关闭",
+      "terms": "USN_REASON_CLOSE USN_REASON_DATA_OVERWRITE USN.Reason 变更原因 原因位",
+      "definition": "USN 的 Reason 是标志组合，打开期间可累积不同变更原因。关闭时的记录可含 CLOSE 以及之前累积的标志。",
+      "boundary": "同类操作可重复发生而未增加新的原因位。日志里出现的位数不能换算成写入次数。",
+      "refs": [
+        "usn"
+      ]
+    },
+    {
+      "id": "pc.usnname",
+      "domain": "计算机",
+      "title": "USN 文件名的长度与位置",
+      "terms": "FileNameLength FileNameOffset USN.FileName 文件名长度",
+      "definition": "在 USN_RECORD_V2 中，FileNameOffset 从记录起点计字节，FileNameLength 是文件名所占字节数。按记录版本、记录长度与两项边界取名。",
+      "boundary": "文件名不保证以空字符结束。字节数也不能直接当作可见字符数。",
+      "refs": [
+        "usn"
+      ]
+    },
+    {
+      "id": "pc.basic",
+      "domain": "计算机",
+      "title": "文件元数据变化与数据写入",
+      "terms": "FILE_BASIC_INFO ChangeTime FILE_BASIC_INFO.LastWriteTime 元数据变更 文件写入",
+      "definition": "Windows FILE_BASIC_INFO 中 ChangeTime 针对文件元数据变更，LastWriteTime 针对底层数据流写入。重命名是元数据变更的例子。",
+      "boundary": "只凭 ChangeTime 更新不能证明正文被改写。相同的字段拼写在其他结构里可能另有含义。",
+      "refs": [
+        "basic"
+      ]
+    },
+    {
+      "id": "pc.link",
+      "domain": "计算机",
+      "title": "快捷方式头部中的目标信息",
+      "terms": "LNK ShellLinkHeader LNK.CreationTime LNK.AccessTime LNK.WriteTime LNK.FileSize 快捷方式",
+      "definition": "ShellLinkHeader 的三个时间字段描述链接目标的创建、访问和写入 UTC 时刻，零值表示该时间未设置。FileSize 只保存目标字节数的低三十二位。",
+      "boundary": "头部信息与快捷方式文件自身的文件系统属性分别核对。目标很大时，仅凭该大小字段无法恢复完整长度。",
+      "refs": [
+        "link"
+      ]
+    },
+    {
+      "id": "mem.pscounts",
+      "domain": "内存",
+      "title": "进程线程、句柄和会话列",
+      "terms": "pslist.Threads ActiveThreads pslist.Handles SessionId Wow64 线程数 句柄数 会话编号",
+      "definition": "Volatility 3 的 Windows pslist 从进程对象分别取活动线程数、句柄计数、会话编号与 Wow64 标志。它们描述不同属性。",
+      "boundary": "线程数和句柄数不是历史累计值。会话编号与 Windows 登录事件的登录标识属于不同字段，不能直接等值配对。",
+      "refs": [
+        "ps",
+        "login"
+      ]
+    },
+    {
+      "id": "mem.map",
+      "domain": "内存",
+      "title": "内存映射与导出偏移",
+      "terms": "memmap memmap.Virtual memmap.Physical memmap.Size OffsetInFile 映射长度 导出偏移",
+      "definition": "Volatility 3 的 Windows memmap 分列显示虚拟地址、底层映射偏移、映射长度和导出布局中的偏移。该版导出偏移从零开始，按各段映射长度累加。",
+      "boundary": "Offset in File 不能直接当采集映像的物理偏移。是否实际写出文件还要看输出状态。",
+      "refs": [
+        "map"
+      ]
+    },
+    {
+      "id": "mem.module",
+      "domain": "内存",
+      "title": "模块装入时间与不可用值",
+      "terms": "dlllist LoadTime dlllist.Base dlllist.Size 模块基址 模块装入",
+      "definition": "Volatility 3 的 Windows dlllist 分别显示模块基址、大小和装入时间。该版在 Windows 版本至少为 6.1 时尝试取 LoadTime，较早系统返回不适用。",
+      "boundary": "地址不可读时可能拿不到装入时间。缺值不能证明从未装入，也不能拿它替代进程创建时刻。",
+      "refs": [
+        "dll"
+      ]
+    },
+    {
+      "id": "mem.sessions",
+      "domain": "内存",
+      "title": "内存会话中的用户与域",
+      "terms": "sessions USERNAME USERDOMAIN sessions.UserName 环境用户名 会话用户",
+      "definition": "Volatility 3 的 Windows sessions 从进程环境变量查找 USERNAME 与 USERDOMAIN，再结合会话与进程信息展示。",
+      "boundary": "这些字符串来自进程环境，不能单独认定操作人。登录身份仍须结合相应时间、主机和审计记录核对。",
+      "refs": [
+        "session",
+        "login"
+      ]
+    },
+    {
+      "id": "mem.absent",
+      "domain": "内存",
+      "title": "渲染器里的缺失状态",
+      "terms": "NotApplicableValue NotAvailableValue UnreadableValue UnparsableValue 不适用 不可读 无法解析",
+      "definition": "Volatility 3 区分字段不适用、值不可用、所需位置不可读和值无法解析。文字或表格的展示方式还取决于渲染器。",
+      "boundary": "保留原状态与插件版本。导出若把多类缺失都折叠为空，就不能靠空格还原缺失原因，也不能默认数值为零。",
+      "refs": [
+        "render"
+      ]
+    },
+    {
+      "id": "mem.timeline",
+      "domain": "内存",
+      "title": "时间线中的合并与覆盖",
+      "terms": "timeliner TimeLinerType CREATED MODIFIED ACCESSED CHANGED 时间线合并",
+      "definition": "Volatility 3 该版 timeliner 按插件名和项目说明汇合时间，分列保存创建、修改、访问和变更。同一键同一时间类型反复输出时，后写的值会替换前值。",
+      "boundary": "一行可容纳多种时刻。行数不代表原始事件数，排查同类时间重复要回到来源插件。",
+      "refs": [
+        "timeline"
+      ]
+    },
+    {
+      "id": "phone.pending",
+      "domain": "手机",
+      "title": "媒体待完成与回收站状态",
+      "terms": "IS_PENDING IS_TRASHED MediaStore.IS_PENDING MediaStore.IS_TRASHED 待写入 回收站",
+      "definition": "Android MediaStore 的 IS_PENDING 表示条目仍由所属应用处理插入，IS_TRASHED 标记条目已放入回收站。两者涉及不同状态。",
+      "boundary": "待完成不能解释为移入回收站。移入回收站也不能单独证明数据已被永久清除。",
+      "refs": [
+        "media"
+      ]
+    },
+    {
+      "id": "phone.expiry",
+      "domain": "手机",
+      "title": "媒体预定到期时间",
+      "terms": "DATE_EXPIRES MediaStore.DATE_EXPIRES 到期时间 自动清理",
+      "definition": "Android MediaStore 的 DATE_EXPIRES 按 Unix 秒表示预定到期时间，与待完成或回收站状态有关。过期后的自动清理可在后续空闲时发生。",
+      "boundary": "到期时刻与实际清理时刻可能不同。字段允许为空，不能据此精确倒推点击删除的时间。",
+      "refs": [
+        "media"
+      ]
+    },
+    {
+      "id": "phone.generation",
+      "domain": "手机",
+      "title": "媒体代数与卷版本",
+      "terms": "GENERATION_ADDED GENERATION_MODIFIED getGeneration getVersion 媒体代数 卷版本",
+      "definition": "MediaStore 的两种代数记录条目加入与最后修改时的代际编号。比较前要限定同一存储卷，并确认该卷的 MediaStore 整体版本没有变化。",
+      "boundary": "代数用于辨别变化，不表示 Unix 时间。整体版本变化时，应重新建立比较基准。",
+      "refs": [
+        "media",
+        "collection"
+      ]
+    },
+    {
+      "id": "phone.relative",
+      "domain": "手机",
+      "title": "媒体的组织路径",
+      "terms": "RELATIVE_PATH VOLUME_NAME DISPLAY_NAME MediaStore.RELATIVE_PATH 相对目录 存储卷",
+      "definition": "MediaStore 的 RELATIVE_PATH 是媒体项在所属卷内的相对目录。结合 VOLUME_NAME 与 DISPLAY_NAME 可描述卷、目录和显示名。",
+      "boundary": "该字段用于组织媒体。相同相对目录可在不同卷出现，不宜拼作已核实的绝对路径或内容标识。",
+      "refs": [
+        "media"
+      ]
+    },
+    {
+      "id": "phone.medialength",
+      "domain": "手机",
+      "title": "媒体时长与通话时长",
+      "terms": "MediaStore.DURATION MediaColumns.DURATION DURATION 媒体时长 视频时长",
+      "definition": "Android MediaStore 的 DURATION 以毫秒计媒体时长。CallLog.Calls 的同名字段以秒计通话时长。先认清数据表和列的来源。",
+      "boundary": "两个字段的裸值不能直接比较。它们也不提供实际播放过程或人工操作的起止时刻。",
+      "refs": [
+        "media",
+        "call"
+      ]
+    },
+    {
+      "id": "phone.external",
+      "domain": "手机",
+      "title": "通话在其他设备接听",
+      "terms": "ANSWERED_EXTERNALLY_TYPE CallLog.Calls.ANSWERED_EXTERNALLY_TYPE 其他设备接听 异机接听",
+      "definition": "Android 通话记录里 ANSWERED_EXTERNALLY_TYPE 表示来电已由另一设备接听，区别于普通未接与拒接。",
+      "boundary": "此分类不能单独确定接听设备的具体身份，也不说明谁接听或当前手机上是否进行了通话。",
+      "refs": [
+        "call"
+      ]
+    },
+    {
+      "id": "phone.document",
+      "domain": "手机",
+      "title": "文档修改时间与未知大小",
+      "terms": "DocumentsContract.Document COLUMN_LAST_MODIFIED COLUMN_SIZE 文档修改时间 文档字节数",
+      "definition": "Android DocumentsContract.Document 的 COLUMN_LAST_MODIFIED 是自 Unix 纪元起的毫秒数，COLUMN_SIZE 以字节计。提供方不知道这些值时可返回空值。",
+      "boundary": "大小未知不等同于零字节。文档的修改时间也不能直接当下载完成或用户打开的时间。",
+      "refs": [
+        "document"
+      ]
+    },
+    {
+      "id": "phone.activity",
+      "domain": "手机",
+      "title": "应用活动与可见性",
+      "terms": "UsageEvents.Event getTimeStamp ACTIVITY_RESUMED ACTIVITY_PAUSED ACTIVITY_STOPPED 前台活动 界面不可见",
+      "definition": "Android UsageEvents.Event 的时间戳以 Unix 毫秒计。RESUMED 表示活动进入前台，PAUSED 表示转入后台，STOPPED 表示界面变为不可见。",
+      "boundary": "活动状态记录描述组件生命周期。单条前台事件不能证明用户点击过某个按钮，也不能得出持续观看时长。",
+      "refs": [
+        "usage"
+      ]
+    },
+    {
+      "id": "server.boot",
+      "domain": "服务器",
+      "title": "主机标识与本次启动标识",
+      "terms": "_MACHINE_ID journal._BOOT_ID 主机标识 内核启动标识",
+      "definition": "systemd 日志的 _MACHINE_ID 对应来源机器标识，_BOOT_ID 对应当次内核启动。使用单调时间做差须先核准启动上下文。",
+      "boundary": "同一机器可跨多次启动。同一个机器标识并不能让跨启动的单调时钟连续。",
+      "refs": [
+        "journal"
+      ]
+    },
+    {
+      "id": "server.syslogpid",
+      "domain": "服务器",
+      "title": "日志进程号的两个来源",
+      "terms": "SYSLOG_PID _PID journald 兼容进程号 发送进程",
+      "definition": "systemd 日志的 _PID 是日志服务附加的可信进程字段。SYSLOG_PID 是兼容传统 syslog 的字段，日志服务不对客户端提供的值作同样校验。",
+      "boundary": "转发或继承输出流时还要辨别发送上下文。进程号可复用，不能只凭一个号将日志归给操作人。",
+      "refs": [
+        "journal"
+      ]
+    },
+    {
+      "id": "server.jexport",
+      "domain": "服务器",
+      "title": "日志导出里的空值与数组",
+      "terms": "journalctl journalctl.json --all JSON导出 超长字段 重复字段",
+      "definition": "journalctl 的默认 JSON 输出可把超过 4096 字节的字段写成 null，使用 --all 可改变此限制。重名字段可组成数组，不可打印或非 UTF-8 内容也可编码成数值字节数组。",
+      "boundary": "导出为空不一定代表原日志无值。数组可能表示一段字节，也可能表示多值，要核对原格式与导出选项。",
+      "refs": [
+        "journalctl"
+      ]
+    },
+    {
+      "id": "server.quality",
+      "domain": "服务器",
+      "title": "Syslog 的时区与同步声明",
+      "terms": "RFC5424 timeQuality tzKnown isSynced syncAccuracy 同步精度 时区可信",
+      "definition": "RFC 5424 的 timeQuality 区分来源是否了解时区、是否与可信外部时源同步。syncAccuracy 以微秒描述同步时刻可能的最大误差。",
+      "boundary": "时区已知不保证时钟已同步。声明来自消息源，仍需核对实际校时记录和接收端时间。",
+      "refs": [
+        "syslog"
+      ]
+    },
+    {
+      "id": "server.iis",
+      "domain": "服务器",
+      "title": "IIS 换日志文件的时间基准",
+      "terms": "IIS W3C localTimeRollover 换档时间 日志轮转",
+      "definition": "IIS 的 W3C 格式访问日志使用 UTC 记载事件时刻。localTimeRollover 控制新日志文件的生成与命名采用本地时间还是 UTC。",
+      "boundary": "按本地日期轮转的文件内仍可出现另一 UTC 日期的事件。计算当地自然日须先看日志格式与偏移。",
+      "refs": [
+        "iis"
+      ]
+    },
+    {
+      "id": "server.apachetime",
+      "domain": "服务器",
+      "title": "Apache 请求开始与写日志时刻",
+      "terms": "%t %{begin:sec}t %{end:sec}t 请求接收时间 写日志时间",
+      "definition": "Apache 2.4 的 %t 记请求接收时刻，默认格式包含时区偏移。自定义时间格式可用 begin 选开始，或用 end 取接近写日志时的时刻。",
+      "boundary": "带时间格式的这两项都是时点。要判断某一列能否表示耗时，先查实际 LogFormat，并区分大写和小写。",
+      "refs": [
+        "http"
+      ]
+    },
+    {
+      "id": "net.delta",
+      "domain": "网络流量",
+      "title": "上一捕获帧与上一显示帧",
+      "terms": "frame.time_delta frame.time_delta_displayed 帧间隔 显示间隔",
+      "definition": "Wireshark 的 frame.time_delta 相对上一捕获帧，frame.time_delta_displayed 相对上一显示帧。显示过滤可改变后者选中的参照帧。",
+      "boundary": "跨过被过滤帧的间隔可能更大。相邻显示帧也未必属于同一次请求和响应。",
+      "refs": [
+        "frame"
+      ]
+    },
+    {
+      "id": "net.precision",
+      "domain": "网络流量",
+      "title": "抓包文件的时间分辨率",
+      "terms": "pcap pcapng 时间分辨率 抓包精度 纳秒转微秒",
+      "definition": "抓包文件与接口支持的时间分辨率会影响可保存的小数位。Wireshark 中显示的小数位还受显示设置影响。",
+      "boundary": "纳秒记录转存到只支持微秒的格式会丢失更低位信息。调高显示精度不能找回已丢失的小数位。",
+      "refs": [
+        "capture"
+      ]
+    },
+    {
+      "id": "common.count",
+      "domain": "通用",
+      "title": "查询行数、非空值和去重数",
+      "terms": "count(*) count(X) count(distinct) 非空计数 去重计数",
+      "definition": "SQLite 的 count(*) 统计结果组中的行数，count(X) 仅统计 X 非空的行，count(DISTINCT X) 统计不同的非空 X。",
+      "boundary": "空字符串与 NULL 不同。统计人数、订单数或设备数时，先核准业务键与空值规则。",
+      "refs": [
+        "agg"
+      ]
+    },
+    {
+      "id": "common.many",
+      "domain": "通用",
+      "title": "双表匹配与重复累计",
+      "terms": "JOIN INNER_JOIN SUM(DISTINCT) 一对多 连接倍增 重复累计",
+      "definition": "SQLite 的连接按满足条件的行组合产生结果。一个订单匹配三条明细时，该订单的金额可在连接结果中出现三次。",
+      "boundary": "先确定每笔业务的唯一键。按金额数值去重会合并金额相同的不同订单，不能代替按业务键核对。",
+      "refs": [
+        "select",
+        "agg"
+      ]
+    },
+    {
+      "id": "common.left",
+      "domain": "通用",
+      "title": "左连接与过滤位置",
+      "terms": "LEFT_JOIN ON WHERE 左连接 外连接 补空行",
+      "definition": "SQLite 的左连接先按 ON 匹配，再为未匹配的左行补上右侧空值，之后才按 WHERE 过滤。",
+      "boundary": "要求右侧值等于某个非空常量时，从 ON 移到 WHERE 可能丢掉没有匹配项的左行，影响零次记录。",
+      "refs": [
+        "select"
+      ]
+    },
+    {
+      "id": "common.notin",
+      "domain": "通用",
+      "title": "排除集合中的空值",
+      "terms": "NOT_IN NOT_EXISTS IN列表 排除集合 空值传播",
+      "definition": "SQLite 中，非空左值未匹配右侧任何值而右侧含 NULL 时，NOT IN 的结果是 NULL。空集合另有规则，NOT IN 空集为真。",
+      "boundary": "WHERE 不保留未知结果。改为 NOT EXISTS 时还须说明左侧空值和匹配规则，两种写法并非无条件等价。",
+      "refs": [
+        "expr",
+        "select"
+      ]
+    },
+    {
+      "id": "common.tie",
+      "domain": "通用",
+      "title": "最大时间相同的多条记录",
+      "terms": "MAX MIN ORDER_BY LIMIT 最新一条 并列时间 裸列",
+      "definition": "SQLite 有且仅有一个内置 min 或 max 聚合时，未参与聚合和分组的裸列来自带极值的某行。极值并列时对应行并不唯一。仅按时间排序也可能并列。",
+      "boundary": "题目要求全部并列项时要保留全部。要求唯一对象时，须有可说明的第二排序依据，不能用显示顺序推定先后。",
+      "refs": [
+        "select"
+      ]
+    },
+    {
+      "id": "common.concat",
+      "domain": "通用",
+      "title": "拼接内容的次序",
+      "terms": "group_concat string_agg 聚合顺序 拼接顺序",
+      "definition": "SQLite 的 group_concat 连接一组非空值。支持聚合内排序的版本若未在聚合内明确给出顺序，处理顺序没有保证。",
+      "boundary": "外层排序用于排列输出行，不能据此断定每组内传播顺序。复原时间线要核对排序键、并列项和空值。",
+      "refs": [
+        "agg",
+        "select"
+      ]
     }
   ],
   "sources": {
@@ -613,6 +1018,90 @@
     "json": {
       "label": "IETF · RFC 8259 第 6 节",
       "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6"
+    },
+    "clockChange": {
+      "label": "Microsoft · 4616",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4616"
+    },
+    "ended": {
+      "label": "Microsoft · 4634",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4634"
+    },
+    "initiated": {
+      "label": "Microsoft · 4647",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4647"
+    },
+    "usn": {
+      "label": "Microsoft · USN_RECORD_V2",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2"
+    },
+    "basic": {
+      "label": "Microsoft · FILE_BASIC_INFO",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_basic_info"
+    },
+    "link": {
+      "label": "Microsoft · MS-SHLLINK 2.1",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/c3376b21-0931-45e4-b2fc-a48ac0e60d15"
+    },
+    "map": {
+      "label": "Volatility 3 · 2.28.2 · memmap",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/memmap.html"
+    },
+    "dll": {
+      "label": "Volatility 3 · 2.28.2 · dlllist",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/dlllist.html"
+    },
+    "session": {
+      "label": "Volatility 3 · 2.28.2 · sessions",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/sessions.html"
+    },
+    "render": {
+      "label": "Volatility 3 · 2.28.2 · renderers",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/volatility3.framework.renderers.html"
+    },
+    "timeline": {
+      "label": "Volatility 3 · 2.28.2 · timeliner",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/timeliner.html"
+    },
+    "collection": {
+      "label": "Android · MediaStore",
+      "url": "https://developer.android.com/reference/android/provider/MediaStore"
+    },
+    "document": {
+      "label": "Android · DocumentsContract.Document",
+      "url": "https://developer.android.com/reference/android/provider/DocumentsContract.Document"
+    },
+    "usage": {
+      "label": "Android · UsageEvents.Event",
+      "url": "https://developer.android.com/reference/android/app/usage/UsageEvents.Event"
+    },
+    "journalctl": {
+      "label": "systemd · journalctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    },
+    "syslog": {
+      "label": "IETF · RFC 5424 `7.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc5424.html#section-7.1"
+    },
+    "iis": {
+      "label": "Microsoft · IIS logFile",
+      "url": "https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/site/logfile/"
+    },
+    "capture": {
+      "label": "Wireshark · Timestamps",
+      "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html"
+    },
+    "agg": {
+      "label": "SQLite · Aggregate functions",
+      "url": "https://www.sqlite.org/lang_aggfunc.html"
+    },
+    "select": {
+      "label": "SQLite · SELECT",
+      "url": "https://www.sqlite.org/lang_select.html"
+    },
+    "expr": {
+      "label": "SQLite · Expressions",
+      "url": "https://www.sqlite.org/lang_expr.html"
     },
     "tz": {
       "label": "IETF · RFC 3339 第 4 节",
