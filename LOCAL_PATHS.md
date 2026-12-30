@@ -6,6 +6,10 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-30 Review-10 交付后本机复核**
+
+归档 `outputs\HQ-Trace-FLOW04\Review-10-复核`。`等待复核.html` 为离线交互时间线，`README.md` 说明口径。按相对区间合并，并用另一种算法复验。`全部复算.py` 仅用 Python 3.12 标准库。归档和历史数据只在本机留存。新场先核实构建与封存，不要沿用旧场时间零点。另附合成 G53、G54 和 H27 对照。第 57 项原包及其原核对包不变。
+
 **2026-12-30 Review-10 交付 learn.14，第 57 项，未代装**
 
 - 工作副本 `work\FLOW04-review-10\package`，归档 `outputs\HQ-Trace-FLOW04\Review-10`。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.14.tgz`，SHA-256 为 `ddf4663b95c2d530516b4cd35c7ff80a5cd227b24504e28ceeb2c86d32955256`，1,135,894 字节。可由 learn.11 直接升级。旧包 learn.13 跳过。
