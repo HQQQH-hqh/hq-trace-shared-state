@@ -6,10 +6,16 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-30 Review-12 交付 learn.16，第 59 项，未代装**
+
+- 本轮工作副本 `work\FLOW04-review-12\package`。原包在 `outputs\HQ-Trace-FLOW04\Review-12`，文件 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.16.tgz`，1,165,357 字节，124 个文件，SHA-256 `0f7d6c3a268c13b8a39f6d299d7e00e0378da068a1fff6bc3ec271b708cf3ac1`。
+- 完整包 `outputs\HQ-Trace-FLOW04\HQ-Trace-Review-12-learn.16.zip`，44 个文件，1,326,903 字节，SHA-256 `1d1b42b1add92fae776d4811483024382c4c16395e5564f0b2ec7467882f98d6`。解压后运行 `python 离线复算.py`，可加 `--node`。只读本机交付件，不向模型重发。
+- `取证速查与时间差.html` 可按字段或来源查定义、正反例和同名字段差异。资料版 2026-12-30.3 与共享 JSON 一致。复算文件含完整预注册和封存摘要。G70 原始试验资料及封存副本在 `work\FLOW04-review-12\model\G70\original`，保留网址修正前的版本便于复算。
+
 **2026-12-30 Review-11 交付 learn.15，第 58 项，未代装**
 
 - 工作副本 `work\FLOW04-review-11\package`，归档 `outputs\HQ-Trace-FLOW04\Review-11`。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.15.tgz`，1,155,684 字节，124 文件。摘要见[状态](STATE.md)。
-- `取证速查与时间差.html` 可断网使用，`取证字段库.json` 与共享条目相同。原 `取证速查.html` 继续保留。
+- `取证速查与时间差.html` 可断网使用，`取证字段库.json` 与当时的 41 条共享定义相同。原 `取证速查.html` 继续保留。
 - 完整归档 `outputs\HQ-Trace-FLOW04\HQ-Trace-Review-11-learn.15.zip` 共 29 文件、1,246,203 字节，SHA-256 `e7766b5093f4cda39c4084e7d57d63a3042e6f5d2ca7f312df8c6404d2f7a59a`。`离线复算.py` 重新统计 G55 至 G63，加 `--node` 可重跑 242 组换算与字段库比对。私有复核仅存本机另目录。
 
 **2026-12-30 本机派工与分段复算**

@@ -4,7 +4,7 @@
 
 **接手顺序**　先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，再读 [总计划与阶段进度](PLAN.md)。本机共享仓库可从 `D:\Desktop\hq-trace-shared-state` 进入。
 
-**2026-12-30 交接**　HQ 最近确认日常运行 learn.11，候选 [Review-11 learn.15](PLUGIN.md) 已交付。可查[字段库](KNOWLEDGE.json)与[更新、验证办法](LEARNING.md)。只有 HQ 能批准经验。
+**2026-12-30 交接**　HQ 最近确认日常运行 learn.11，候选 [Review-12 learn.16](PLUGIN.md) 已交付。可查[字段库](KNOWLEDGE.json)、[正反例](KNOWLEDGE_CHECKS.json)和[更新办法](LEARNING.md)。八条经验均为候选，只有 HQ 能批准。
 
 ## 要找师兄的插件或做功能矩阵
 
