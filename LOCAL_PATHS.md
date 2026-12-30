@@ -6,6 +6,11 @@
 
 2026-12-26 起由 GPT 开发并调用 DSH，直接使用下列位置。工作区根为 `%USERPROFILE%\Documents\Codex\2026-12-19\new-chat-2`。
 
+**2026-12-30 Review-11 交付 learn.15，第 58 项，未代装**
+
+- 工作副本 `work\FLOW04-review-11\package`，归档 `outputs\HQ-Trace-FLOW04\Review-11`。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.15.tgz`，1,155,684 字节，124 文件。摘要见[状态](STATE.md)。
+- `取证速查与时间差.html` 可断网使用，`取证字段库.json` 与共享条目相同。原 `取证速查.html` 继续保留。
+
 **2026-12-30 本机派工与分段复算**
 
 工作区 `outputs\HQ-Trace-FLOW04\Review-10-派工`。按需使用 `本机复核.py` 1.1。先按 `--home` 指定本机 DSH 数据根，`--list` 查看可复核的封卷，`--latest` 或 `--index` 选择一份，必要时以 `--expect-build` 限定实际封卷构建。输出只含相对时长和汇总。`派工重放.py` 按两份原包摘要重放匿名登记，无需安装。工具、场次统计和时间线不入仓。不同场次不能只按题数或队员总数做速度比较。

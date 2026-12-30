@@ -4,7 +4,9 @@
 
 ## 现在在做什么
 
-**Review-10 learn.14 已交付，日常最近记录为 learn.11。** 第 57 项含 learn.12 的复盘和时间分解。可直接更新，跳过 learn.13。见[原包和复核材料](LOCAL_PATHS.md)。
+**Review-11 learn.15 已交付，日常最近记录为 learn.11。** 第 58 项包含 learn.12 的复盘等待统计和 learn.14 的回执修复。旧 learn.13 跳过。见[原包与复核](LOCAL_PATHS.md)。
+
+在原生工具页选择「取证速查」，或用 `f02_help` 查询 `ref:FILETIME`、`ref:phone`。同名字段有多个义项时先核实来源。定义不构成证据，查阅不会批准方法。进程 `active_at` 要显式指定偏移或 UTC，缺时区的报告只有经核实为 UTC 后才可传 `report_utc:true`。按创建时刻含、退出时刻不含判断，缺列、短行和坏值看 `time_check`。
 
 公开模式 SQLite 预览保留完整行，显示零行不能证明没有记录。需要完整值时按 `record_ref` 回查，`f02_evidence` 传 `full=true` 并按 `next_offset` 继续。达到取数行数上限时仅能拼回已取到的部分。长回执能省页时才加长，原始回执优先于提示。受控提交、按检材派工和已有取值引擎不变。
 
