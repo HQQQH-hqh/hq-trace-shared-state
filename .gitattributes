@@ -1,0 +1,4 @@
+# Keep the public reference files byte-identical to the offline release.
+/KNOWLEDGE.json text eol=lf
+/KNOWLEDGE_CHECKS.json text eol=lf
+/knowledge_check.py text eol=lf
