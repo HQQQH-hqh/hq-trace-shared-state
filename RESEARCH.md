@@ -91,6 +91,15 @@
 
 ## 同步跟进的方向
 
+### 2026-12-30　Review-11 取证知识、证据和等待
+
+- [DFRWS 的 SOLVE-IT 论文](https://dfrws.org/presentation/solve-it-a-proposed-digital-forensic-knowledge-base-inspired-by-mitre-attck/)及[知识库](https://github.com/SOLVE-IT-DF/solve-it)把技术适用范围、错误与缓解措施关联起来。[ForensicArtifacts](https://github.com/ForensicArtifacts/artifacts) 更适合作为可读的采集定义。前者启发为每条定义补上不能推出的事实，后者启发维护可检索的固定字段。没有导入第三方脚本、采集器或整库。后续独立数据可对照 [NIST CFReDS](https://www.nist.gov/programs-projects/computer-forensic-reference-data-sets)，本轮未下载检材。
+- [字段库第一版](KNOWLEDGE.json)按计算机、内存、手机、服务器、网络流量和通用定义分类。每条有稳定编号、字段、定义、判断边界和来源。源文本只按公开文档独立归纳。资料版 2026-12-30.1。变更时先核对上游版本和相反例子，再做同条件复测。原始表示仍随证据保留，查阅记录不授予引用资格。含策略的跨场经验另走审批。
+- [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime)、[Chromium base::Time](https://chromium.googlesource.com/chromium/src/%2B/HEAD/base/time/time.h)、[Foundation Date](https://github.com/swiftlang/swift-foundation/blob/main/Sources/FoundationEssentials/Date.swift)、[RFC 8259 第 6 节](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)与 [SQLite 数值](https://www.sqlite.org/floatingpoint.html)用于复核单位及精度。原有 Python 已将过长的整数输出为十进制文本，问题在后续换算。保留只读适配器。H30 用整数换算到秒，H31 在报告内对带时区的创建和退出时间保留到纳秒的输入精度。
+- GitHub 发布页所见 [Volatility 3 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2) 与 [MemProcFS 5.19](https://github.com/ufrisk/MemProcFS/releases/tag/v5.19) 继续按原授权范围独立核对。使用前者对应版本的源码文档，避免把 latest 文档的 2.29.0 当成本机结果。[Hayabusa 4.7.0](https://github.com/Yamato-Security/hayabusa/releases/tag/v4.7.0) 和 [Chainsaw 2.18.3](https://github.com/WithSecureOpenSource/chainsaw/releases/tag/v2.18.3) 适合后续对照事件记录号、提供者、通道与时间。现有合成表无法验证原生 EVTX 解析准确率，不据此换引擎。
+- [ALEAPP](https://github.com/abrignoni/ALEAPP/releases/tag/v2026.5.1) 和 [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1) 发布页均为 2026.5.1，适用于按应用对照。时间单位先按 [Android MediaStore](https://developer.android.com/reference/android/provider/MediaStore.MediaColumns) 和对应平台原始定义核查。服务器侧 [Plaso 20261027](https://github.com/log2timeline/plaso/releases/tag/20261027)、[Dissect Target 3.25.1](https://github.com/fox-it/dissect.target/releases/tag/3.25.1) 分别保留为时间线和多源读取候选。这些版本均为选型调研，未安装或实测整套工具。
+- [MERIT](https://arxiv.org/abs/2609.05441) 对过时事实的对照与 [Skill Following](https://arxiv.org/abs/2609.00549) 的成对评估，支持分开记录可检索、实际调用与答案改善。[LLM-Tool Compiler](https://arxiv.org/abs/2405.17438) 提供减少中间交互的思路。现有 G54 对照未支持一律要求同轮调用，优先试验确定性换算能否随原始取数完成。另参照 [DSH Windows 讨论](https://github.com/deepseek-ai/deepseek-harness/discussions/5217)与 [PowerShell 自动变量](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6)，工具响应和子命令退出状态分开记。讨论本身不能确定本机版本行为。
+
 | 问题 | 直接依据与下一步 |
 |---|---|
 | P1 按检材分工 | [多代理协作研究 v3](https://arxiv.org/abs/2512.08296v3)区分可拆分任务与串行依赖。[Dask 2026.11.0](https://github.com/dask/distributed/blob/2026.11.0/distributed/stealing.py#L283-L392)在迁移前估算通信负担并等原执行者确认。[DSH 团队接口](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.md)区分队员状态与任务完成。保留同一来源负责人，只对尚未开工的独立来源比较排队、接续与重读成本。论文不能确定本机最佳人数。 |

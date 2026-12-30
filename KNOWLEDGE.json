@@ -1,0 +1,622 @@
+{
+  "version": "2026-12-30.1",
+  "domains": {
+    "pc": "计算机",
+    "mem": "内存",
+    "phone": "手机",
+    "server": "服务器",
+    "net": "网络流量",
+    "common": "通用"
+  },
+  "entries": [
+    {
+      "id": "pc.evtx",
+      "domain": "计算机",
+      "title": "Windows 事件编号",
+      "terms": "EVTX EventID EventRecordID Provider Channel 事件ID 事件记录号 提供程序 日志",
+      "definition": "EventID 由提供程序定义，EventRecordID 是事件写入日志时分配的记录号。Channel 标识日志通道。",
+      "boundary": "相同事件类型可记录多次。单独一个编号不能跨通道或跨主机唯一定位事件。",
+      "refs": [
+        "evt"
+      ]
+    },
+    {
+      "id": "pc.logged",
+      "domain": "计算机",
+      "title": "Windows 事件记录时间",
+      "terms": "TimeCreated SystemTime RawTime 日志时间 记录时刻",
+      "definition": "系统区的 TimeCreated 表示事件记入日志的时间，属性可能为 SystemTime 或 RawTime。",
+      "boundary": "业务载荷内的发生时间可以不同。未经格式确认的 RawTime 不能直接按 Unix 秒解释。",
+      "refs": [
+        "evt"
+      ]
+    },
+    {
+      "id": "pc.logon",
+      "domain": "计算机",
+      "title": "4624 登录类型",
+      "terms": "4624 LogonType TargetLogonId Network RemoteInteractive 网络登录 远程交互 登录类型",
+      "definition": "安全事件 4624 表示登录成功。LogonType 为 3 表示网络登录，为 10 表示远程交互登录。",
+      "boundary": "类型 3 也可能来自计算机账户。仅凭类型 3 无法证明已建立远程桌面交互。",
+      "refs": [
+        "login"
+      ]
+    },
+    {
+      "id": "pc.spawn",
+      "domain": "计算机",
+      "title": "4688 创建者与新进程",
+      "terms": "4688 NewProcessId ProcessId CreatorProcessId NewProcessName CommandLine 进程创建 创建者",
+      "definition": "新进程 ID 和创建者进程 ID 分别标识新进程与发起创建的进程，事件可使用十六进制表示这些编号。",
+      "boundary": "命令行记录受审计配置影响。命令行为空不能说明启动时没有参数。",
+      "refs": [
+        "proc"
+      ]
+    },
+    {
+      "id": "pc.filetime",
+      "domain": "计算机",
+      "title": "Windows FILETIME",
+      "terms": "FILETIME filetime_100ns Windows文件时间 1601 百纳秒",
+      "definition": "64 位 FILETIME 表示从 1601-01-01 00:00:00 UTC 起的 100 纳秒间隔数。每秒 10,000,000 个单位。",
+      "boundary": "计量单位与实际记录精度不同。字段用途可能另行定义空值或特殊值，浮点化后可能丢失低位。",
+      "refs": [
+        "win",
+        "fs"
+      ]
+    },
+    {
+      "id": "pc.diskclock",
+      "domain": "计算机",
+      "title": "文件系统的时区与分辨率",
+      "terms": "NTFS FAT FileTimes 文件访问时间 磁盘时间",
+      "definition": "NTFS 文件时间按 UTC 保存，FAT 磁盘时间使用本地时间。FAT 的最后访问字段只记录日期。",
+      "boundary": "缺少原时区或夏令时背景时，FAT 本地时刻不能唯一还原为 UTC。访问日期不能证明精确访问秒数。",
+      "refs": [
+        "fs"
+      ]
+    },
+    {
+      "id": "pc.reg",
+      "domain": "计算机",
+      "title": "注册表键最后写入",
+      "terms": "RegQueryInfoKeyW lpftLastWriteTime LastWriteTime 注册表 键写入",
+      "definition": "RegQueryInfoKeyW 返回键或该键下任一值条目的最后修改时刻，时间结构为 FILETIME。",
+      "boundary": "同一键下有多个值时，仅凭键的时间无法把修改归给某个指定值。",
+      "refs": [
+        "reg"
+      ]
+    },
+    {
+      "id": "pc.chrome",
+      "domain": "计算机",
+      "title": "Chromium 的 Windows 纪元",
+      "terms": "base::Time chrome_us Chromium Chrome WindowsEpoch 微秒 1601 浏览器",
+      "definition": "Chromium 的 base::Time 内部以自 1601 年 UTC 纪元起的微秒计数。其内部零值表示空时间。",
+      "boundary": "同一起点的 FILETIME 刻度小十倍。数据库中其他字段可另用 Unix 时间或持续时长。",
+      "refs": [
+        "chrome",
+        "win"
+      ]
+    },
+    {
+      "id": "mem.list",
+      "domain": "内存",
+      "title": "活动链表与进程池扫描",
+      "terms": "Volatility pslist psscan EPROCESS PsActiveProcessHead 进程链表 池扫描",
+      "definition": "Volatility 3 的 Windows pslist 按活动进程链表取对象，psscan 根据池签名扫描进程对象。",
+      "boundary": "扫描命中只说明找到了候选对象。仅见于扫描的记录不能单独证明当时仍运行或存在隐藏行为。",
+      "refs": [
+        "ps",
+        "scan"
+      ]
+    },
+    {
+      "id": "mem.addr",
+      "domain": "内存",
+      "title": "虚拟偏移与物理偏移",
+      "terms": "Offset(V) Offset(P) physical 虚拟地址 物理地址 对象偏移",
+      "definition": "Volatility 3 的 Windows pslist 默认显示虚拟偏移，用物理模式显示物理偏移。列头分别带 (V) 和 (P)。",
+      "boundary": "不同地址空间内相同的数值不能直接证明是同一对象。十六进制和十进制转换不会改变地址空间。",
+      "refs": [
+        "ps"
+      ]
+    },
+    {
+      "id": "mem.pid",
+      "domain": "内存",
+      "title": "进程生存期与 PID 复用",
+      "terms": "PID PPID ParentProcessId CreationDate UniqueProcessId 进程号 父进程号 PID复用",
+      "definition": "进程编号可复用。Windows 示例中，创建者已退出后，同一编号可分配给后来的进程。",
+      "boundary": "当前与父进程号匹配的进程若创建得更晚，不能据这个编号认作当时的创建者。",
+      "refs": [
+        "ids",
+        "tree"
+      ]
+    },
+    {
+      "id": "mem.lifetime",
+      "domain": "内存",
+      "title": "进程创建与退出时间",
+      "terms": "CreateTime ExitTime GetProcessTimes active_at 退出时间 存活区间 进程时间",
+      "definition": "创建与退出为两个不同的时间。GetProcessTimes 在进程未退出时不定义退出时间的内容。",
+      "boundary": "报告空栏、解析失败和明确退出是三种状态。工具的时间筛选只适用于该报告的可解释记录。",
+      "refs": [
+        "times",
+        "ps"
+      ]
+    },
+    {
+      "id": "mem.tree",
+      "domain": "内存",
+      "title": "进程树的关系来源",
+      "terms": "pstree InheritedFromUniqueProcessId 进程树 父子关系",
+      "definition": "Volatility 3 的 Windows pstree 使用进程对象中的继承进程号组织层级。",
+      "boundary": "父子关系无法单独确定某次网页访问、文档读取或界面操作的执行者。",
+      "refs": [
+        "tree",
+        "ids"
+      ]
+    },
+    {
+      "id": "mem.handle",
+      "domain": "内存",
+      "title": "句柄与权限字段",
+      "terms": "handles HandleValue GrantedAccess 句柄 访问权限 对象类型",
+      "definition": "Volatility 3 的 handles 分别列出进程、对象类型、句柄值和授予的访问权限。",
+      "boundary": "可访问某个对象与实际执行读取、写入的含义不同。权限值本身没有给出操作的时间。",
+      "refs": [
+        "handles"
+      ]
+    },
+    {
+      "id": "phone.call",
+      "domain": "手机",
+      "title": "通话发生与记录修改",
+      "terms": "CallLog.Calls.DATE Calls.DATE CallLog.Calls.LAST_MODIFIED LAST_MODIFIED DATE 通话时间 通话记录修改时间",
+      "definition": "Android 通话记录的 DATE 是通话发生时的 Unix 毫秒，LAST_MODIFIED 是该行最近一次插入、更新或标记删除的 Unix 毫秒。",
+      "boundary": "修改时间较晚不表示又发生了一次通话。第三方应用中的同名列需要其自身的格式依据。",
+      "refs": [
+        "call"
+      ]
+    },
+    {
+      "id": "phone.duration",
+      "domain": "手机",
+      "title": "通话时长与类型",
+      "terms": "CallLog.Calls.DURATION DURATION CallLog.Calls.TYPE MISSED_TYPE REJECTED_TYPE 通话时长 未接 拒接",
+      "definition": "Android 通话记录的 DURATION 单位为秒。MISSED_TYPE 表示响铃未接，REJECTED_TYPE 表示来电被用户拒接。",
+      "boundary": "零秒可能出现在不同类型的记录中。单独用时长无法区分未接与拒接。",
+      "refs": [
+        "call"
+      ]
+    },
+    {
+      "id": "phone.media",
+      "domain": "手机",
+      "title": "媒体入库与文件修改",
+      "terms": "MediaStore.DATE_ADDED MediaStore.DATE_MODIFIED DATE_ADDED DATE_MODIFIED 媒体入库 文件修改时间",
+      "definition": "Android MediaStore 的 DATE_ADDED 为首次加入媒体库的时间，DATE_MODIFIED 来自文件最后修改时间，两者都是 Unix 秒。",
+      "boundary": "复制、导入或文件修改可能让这些时间与原始拍摄时刻不同。同表的 DATE_TAKEN 采用毫秒。",
+      "refs": [
+        "media"
+      ]
+    },
+    {
+      "id": "phone.taken",
+      "domain": "手机",
+      "title": "媒体拍摄时间",
+      "terms": "MediaStore.DATE_TAKEN DATE_TAKEN datetaken TAG_DATETIME_ORIGINAL TAG_OFFSET_TIME_ORIGINAL 拍摄时间 照片时间",
+      "definition": "MediaStore 的 DATE_TAKEN 是从媒体元数据索引的 Unix 毫秒。对图像，原始时间和相应时区偏移共同决定绝对时刻。",
+      "boundary": "缺少偏移的 EXIF 本地时间可能有多种解释。媒体库加入时间不能替代拍摄时间。",
+      "refs": [
+        "media"
+      ]
+    },
+    {
+      "id": "phone.sms",
+      "domain": "手机",
+      "title": "短信发送与接收",
+      "terms": "TextBasedSmsColumns.DATE Telephony.Sms.DATE DATE_SENT DATE 短信发送 短信接收",
+      "definition": "Android TextBasedSmsColumns 文档区分接收时间 DATE 与发送时间 DATE_SENT。",
+      "boundary": "列名相同也要区分短信、彩信和通话记录。该字段说明本身不足以确定第三方导出值的时间单位。",
+      "refs": [
+        "sms"
+      ]
+    },
+    {
+      "id": "phone.clock",
+      "domain": "手机",
+      "title": "设备开机计时与挂钟",
+      "terms": "SystemClock elapsedRealtime elapsedRealtimeNanos uptimeMillis currentTimeMillis 深度睡眠 开机时间",
+      "definition": "Android 的 elapsedRealtime 自启动起计毫秒并包含深度睡眠，uptimeMillis 排除深度睡眠。currentTimeMillis 为系统挂钟的 Unix 毫秒。",
+      "boundary": "前两个时钟本身不包含日历日期。跨重启、深度睡眠或校时后，直接相减可能改变结论。",
+      "refs": [
+        "clocks"
+      ]
+    },
+    {
+      "id": "phone.apple",
+      "domain": "手机",
+      "title": "Apple 参考日期",
+      "terms": "CFAbsoluteTime NSDate cfabsolute_seconds timeIntervalSinceReferenceDate iOS 苹果时间",
+      "definition": "CFAbsoluteTime 和 Foundation 的 timeIntervalSinceReferenceDate 使用 2001-01-01 00:00:00 UTC 作为零秒，距 Unix 纪元 978307200 秒。",
+      "boundary": "参考日期之前可为负值。iOS 数据库也可能使用其他单位或纪元，仅凭系统名称无法确定。",
+      "refs": [
+        "cf",
+        "swift"
+      ]
+    },
+    {
+      "id": "server.status",
+      "domain": "服务器",
+      "title": "Apache 原始与最终状态码",
+      "terms": "Apache %s %<s %>s 原始状态码 最终状态码 内部重定向",
+      "definition": "在 Apache 2.4 的 LogFormat 中，有内部重定向时 %s 表示原始请求状态，%>s 表示最终状态。",
+      "boundary": "同一请求的两个值可能不同。缺少实际 LogFormat 时，仅凭一列三位数无法区分二者。",
+      "refs": [
+        "http"
+      ]
+    },
+    {
+      "id": "server.size",
+      "domain": "服务器",
+      "title": "Apache 响应大小",
+      "terms": "Apache %b %B %O 响应字节 响应体大小",
+      "definition": "Apache 2.4 的 %b 和 %B 记录不含响应头的响应大小。CLF 格式的 %b 在零字节时显示短横线，%B 显示数字。",
+      "boundary": "响应大小与实际网络传输量可能不同。连接中断、协议封装等都会影响两者的关系。",
+      "refs": [
+        "http"
+      ]
+    },
+    {
+      "id": "server.duration",
+      "domain": "服务器",
+      "title": "Apache 请求耗时",
+      "terms": "Apache %D %T %{ms}T %{us}T 耗时 请求时长",
+      "definition": "Apache 2.4 中 %D 为微秒，%T 为秒。2.4.13 起 %{ms}T、%{us}T 可显式指定毫秒和微秒。",
+      "boundary": "这些值表示时间间隔。没有实际日志格式时，同一个数不能确定单位或请求开始时间。",
+      "refs": [
+        "http"
+      ]
+    },
+    {
+      "id": "server.peer",
+      "domain": "服务器",
+      "title": "Apache 对端与客户端",
+      "terms": "Apache %a %{c}a mod_remoteip 客户端IP 连接对端",
+      "definition": "Apache 的 %a 表示请求的客户端地址，可能受 mod_remoteip 影响。%{c}a 表示连接的底层对端地址。",
+      "boundary": "代理环境下两者可能不同。未经配置与可信链佐证的转发头不能单独确定原始客户端。",
+      "refs": [
+        "http",
+        "remote"
+      ]
+    },
+    {
+      "id": "server.uri",
+      "domain": "服务器",
+      "title": "nginx 原始与当前 URI",
+      "terms": "nginx $request_uri $uri $request 原始请求路径 请求参数 规范化",
+      "definition": "nginx 的 $request_uri 保留带参数的原始请求 URI，$uri 是当前规范化 URI，$request 是原始请求行。",
+      "boundary": "内部重定向等可改变 $uri。仅有此字段时无法完整还原原请求参数。",
+      "refs": [
+        "core"
+      ]
+    },
+    {
+      "id": "server.bytes",
+      "domain": "服务器",
+      "title": "nginx 发送字节数",
+      "terms": "nginx $bytes_sent $body_bytes_sent $request_length 发送量 响应体字节数",
+      "definition": "nginx 的 $bytes_sent 记录向客户端发送的字节，$body_bytes_sent 排除响应头，$request_length 描述收到的请求长度。",
+      "boundary": "请求和响应的方向不同。响应体长度与包含头部的全部发送量也可能不同。",
+      "refs": [
+        "core",
+        "access"
+      ]
+    },
+    {
+      "id": "server.elapsed",
+      "domain": "服务器",
+      "title": "nginx 时间与耗时",
+      "terms": "nginx $request_time $msec $time_iso8601 请求耗时 请求时间",
+      "definition": "nginx 访问日志中的 $request_time 是处理时长，单位秒，分辨率为毫秒。$msec 表示当前时间的秒值，$time_iso8601 为带格式的本地时间。",
+      "boundary": "字段名 msec 不代表值以整数毫秒计数。日志记录时刻与开始接收请求的时刻可不同。",
+      "refs": [
+        "core",
+        "access"
+      ]
+    },
+    {
+      "id": "server.realip",
+      "domain": "服务器",
+      "title": "nginx 代理前后的地址",
+      "terms": "nginx $remote_addr $realip_remote_addr real_ip_recursive X-Forwarded-For 代理来源 IP",
+      "definition": "nginx realip 模块可按信任范围和指定头改写客户端地址。$realip_remote_addr 保存改写前的地址。",
+      "boundary": "递归设置会影响地址选择。单个转发头或被替换后的地址无法证明整条代理路径。",
+      "refs": [
+        "real",
+        "core"
+      ]
+    },
+    {
+      "id": "server.systemd",
+      "domain": "服务器",
+      "title": "journal 收件时间与启动时钟",
+      "terms": "systemd journal __REALTIME_TIMESTAMP _SOURCE_REALTIME_TIMESTAMP __MONOTONIC_TIMESTAMP _BOOT_ID 日志接收 单调时钟",
+      "definition": "journal 的 __REALTIME_TIMESTAMP 是收到条目的 Unix 微秒。__MONOTONIC_TIMESTAMP 是接收时的单调时钟微秒，关联对应的 _BOOT_ID。",
+      "boundary": "来源时间另见 _SOURCE_REALTIME_TIMESTAMP。单调时钟不含日历纪元，不同启动周期的值不能直接排序。",
+      "refs": [
+        "journal"
+      ]
+    },
+    {
+      "id": "server.inode",
+      "domain": "服务器",
+      "title": "Linux 文件时间含义",
+      "terms": "Linux statx stx_ctime stx_mtime stx_btime stx_atime ctime mtime btime atime 状态改变 创建时间",
+      "definition": "Linux statx 的 ctime 表示状态变化，mtime 表示内容修改，atime 表示访问，btime 表示创建。",
+      "boundary": "元数据变化也可能更新 ctime。文件系统未提供 btime 时，应保留创建时间未知的结论。",
+      "refs": [
+        "stat"
+      ]
+    },
+    {
+      "id": "server.proc",
+      "domain": "服务器",
+      "title": "Linux 进程启动刻度",
+      "terms": "Linux proc_pid_stat /proc/pid/stat starttime _SC_CLK_TCK 进程启动",
+      "definition": "Linux 2.6 起，/proc 中进程 stat 的第 22 个字段 starttime 用自系统启动起的时钟滴答表示，换算秒涉及该系统的 _SC_CLK_TCK。",
+      "boundary": "该字段自身没有 Unix 纪元。不同系统的每秒滴答数可能不同。",
+      "refs": [
+        "ticks"
+      ]
+    },
+    {
+      "id": "net.frame",
+      "domain": "网络流量",
+      "title": "帧原长与捕获长度",
+      "terms": "Wireshark TShark frame.len frame.cap_len 原长 实抓长度 截断",
+      "definition": "Wireshark 中 frame.len 是帧长度，frame.cap_len 是捕获长度。两者可因采集截断而不同。",
+      "boundary": "捕获长度小于帧长时，缺失部分无法从该帧的已采字节直接证明。两者都不能直接等同应用层内容长度。",
+      "refs": [
+        "frame"
+      ]
+    },
+    {
+      "id": "net.iface",
+      "domain": "网络流量",
+      "title": "捕获接口与到达时刻",
+      "terms": "Wireshark frame.interface_id frame.time_epoch 时间戳 接口编号 抓包时间",
+      "definition": "frame.interface_id 是捕获接口标识，frame.time_epoch 表示帧到达的纪元时间。",
+      "boundary": "不同捕获文件的相同接口号不天然代表同一设备。采集侧到达时刻也无法单独证明远端行为的精确时刻。",
+      "refs": [
+        "frame"
+      ]
+    },
+    {
+      "id": "net.dns",
+      "domain": "网络流量",
+      "title": "DNS 应答与请求的帧号",
+      "terms": "Wireshark DNS dns.response_in dns.response_to dns.time 应答帧 请求帧",
+      "definition": "dns.response_in 指向应答帧，dns.response_to 指向对应请求帧，dns.time 表示时间间隔。",
+      "boundary": "缺少关联帧可能与采集覆盖有关。一次 DNS 解析也无法单独证明加载了相应网页。",
+      "refs": [
+        "dns"
+      ]
+    },
+    {
+      "id": "common.tz",
+      "domain": "通用",
+      "title": "时区与 UTC 偏移",
+      "terms": "RFC3339 UTC ISO8601 东八区 时差 +08:00 时区换算",
+      "definition": "带数字偏移的时间写的是当地时钟。减去有符号偏移得到 UTC。例如 08:00:00+08:00 与当日 00:00:00Z 对应同一瞬间。",
+      "boundary": "没有标出偏移的当地时间需要其他时区依据。固定 UTC+8 无法代替任意地区的历史夏令时规则。",
+      "refs": [
+        "tz"
+      ]
+    },
+    {
+      "id": "common.wal",
+      "domain": "通用",
+      "title": "SQLite 主库与 WAL",
+      "terms": "SQLite WAL -wal -shm journal 预写日志 主库",
+      "definition": "WAL 是 SQLite 数据库持久状态的一部分，已提交的内容可能尚未回写主库。共享内存文件主要用于 WAL 索引。",
+      "boundary": "只交付主库时，查询无结果不能排除缺少同源日志的影响。文件同名也不能证明它们来自同一快照。",
+      "refs": [
+        "wal"
+      ]
+    },
+    {
+      "id": "common.types",
+      "domain": "通用",
+      "title": "SQLite 列类型与存储类",
+      "terms": "SQLite typeof INTEGER REAL TEXT BLOB NULL 类型亲和性 存储类",
+      "definition": "SQLite 有 NULL、INTEGER、REAL、TEXT、BLOB 五种存储类。普通表声明的类型亲和性与单元格实际存储类是两项信息。",
+      "boundary": "INTEGER 可以保存时间、数量或标识符。类型本身不能证明时间的单位、纪元或业务含义。",
+      "refs": [
+        "affinity"
+      ]
+    },
+    {
+      "id": "common.date",
+      "domain": "通用",
+      "title": "SQLite 日期函数的单位",
+      "terms": "SQLite datetime unixepoch julianday date auto 儒略日 Unix秒",
+      "definition": "SQLite 的 unixepoch 修饰符以 Unix 秒解释数值。auto 可在儒略日与 Unix 时间间选择，存在重叠区间。",
+      "boundary": "例如 1970 年最初 63 天内的 Unix 秒值可能按儒略日解释。毫秒和微秒也不会由该选项自动确定。",
+      "refs": [
+        "date"
+      ]
+    },
+    {
+      "id": "common.integer",
+      "domain": "通用",
+      "title": "长整数与 JSON 互通",
+      "terms": "SQLite JSON int64 REAL 2^53 64位 长整数 大整数 精度",
+      "definition": "SQLite 可保存有符号 64 位整数。常见二进制浮点 JSON 接收方可互通的连续整数范围是负 9007199254740991 到正 9007199254740991。",
+      "boundary": "超过该范围时相邻整数可折叠为同一个值。已被转成近似数的标识或时间，重新转成文本也无法恢复低位。",
+      "refs": [
+        "fp",
+        "json"
+      ]
+    },
+    {
+      "id": "common.row",
+      "domain": "通用",
+      "title": "SQLite 行号与身份",
+      "terms": "SQLite rowid INTEGER_PRIMARY_KEY VACUUM 行号 主键",
+      "definition": "普通 rowid 表的行由整数键标识，INTEGER PRIMARY KEY 可作为 rowid 的别名。没有这一别名时，VACUUM 可能改变 rowid。",
+      "boundary": "不同快照的相同行号不能单独证明同一业务对象。查询结果的数组下标也不等同于原表行号。",
+      "refs": [
+        "row"
+      ]
+    }
+  ],
+  "sources": {
+    "evt": {
+      "label": "Microsoft · Event Schema",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-systempropertiestype-complextype"
+    },
+    "login": {
+      "label": "Microsoft · 4624",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624"
+    },
+    "proc": {
+      "label": "Microsoft · 4688",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688"
+    },
+    "win": {
+      "label": "Microsoft · FILETIME",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime"
+    },
+    "fs": {
+      "label": "Microsoft · File Times",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times"
+    },
+    "reg": {
+      "label": "Microsoft · RegQueryInfoKeyW",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeyw"
+    },
+    "chrome": {
+      "label": "Chromium · base::Time",
+      "url": "https://chromium.googlesource.com/chromium/src/%2B/HEAD/base/time/time.h"
+    },
+    "ids": {
+      "label": "Microsoft · Win32_Process",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process"
+    },
+    "times": {
+      "label": "Microsoft · GetProcessTimes",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes"
+    },
+    "ps": {
+      "label": "Volatility 3 · 2.28.2 · pslist",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/pslist.html"
+    },
+    "scan": {
+      "label": "Volatility 3 · 2.28.2 · psscan",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/psscan.html"
+    },
+    "tree": {
+      "label": "Volatility 3 · 2.28.2 · pstree",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/pstree.html"
+    },
+    "handles": {
+      "label": "Volatility 3 · 2.28.2 · handles",
+      "url": "https://volatility3.readthedocs.io/en/v2.28.2/_modules/volatility3/plugins/windows/handles.html"
+    },
+    "call": {
+      "label": "Android · CallLog.Calls",
+      "url": "https://developer.android.com/reference/android/provider/CallLog.Calls"
+    },
+    "media": {
+      "label": "Android · MediaStore.MediaColumns",
+      "url": "https://developer.android.com/reference/android/provider/MediaStore.MediaColumns"
+    },
+    "sms": {
+      "label": "Android · TextBasedSmsColumns",
+      "url": "https://developer.android.com/reference/android/provider/Telephony.TextBasedSmsColumns"
+    },
+    "clocks": {
+      "label": "Android · SystemClock",
+      "url": "https://developer.android.com/reference/android/os/SystemClock"
+    },
+    "cf": {
+      "label": "Apple · CFAbsoluteTime",
+      "url": "https://developer.apple.com/documentation/CoreFoundation/CFAbsoluteTime"
+    },
+    "swift": {
+      "label": "Swift Foundation · Date.swift",
+      "url": "https://github.com/swiftlang/swift-foundation/blob/main/Sources/FoundationEssentials/Date.swift"
+    },
+    "http": {
+      "label": "Apache HTTP Server 2.4 · mod_log_config",
+      "url": "https://httpd.apache.org/docs/2.4/mod/mod_log_config.html"
+    },
+    "remote": {
+      "label": "Apache HTTP Server 2.4 · mod_remoteip",
+      "url": "https://httpd.apache.org/docs/2.4/mod/mod_remoteip.html"
+    },
+    "core": {
+      "label": "nginx · ngx_http_core_module",
+      "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html"
+    },
+    "access": {
+      "label": "nginx · ngx_http_log_module",
+      "url": "https://nginx.org/en/docs/http/ngx_http_log_module.html"
+    },
+    "real": {
+      "label": "nginx · ngx_http_realip_module",
+      "url": "https://nginx.org/en/docs/http/ngx_http_realip_module.html"
+    },
+    "journal": {
+      "label": "systemd · journal-fields",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html"
+    },
+    "stat": {
+      "label": "Linux · statx(2)",
+      "url": "https://man7.org/linux/man-pages/man2/statx.2.html"
+    },
+    "ticks": {
+      "label": "Linux · proc_pid_stat(5)",
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html"
+    },
+    "frame": {
+      "label": "Wireshark · Frame",
+      "url": "https://www.wireshark.org/docs/dfref/f/frame.html"
+    },
+    "dns": {
+      "label": "Wireshark · DNS",
+      "url": "https://www.wireshark.org/docs/dfref/d/dns.html"
+    },
+    "affinity": {
+      "label": "SQLite 3 · Datatypes",
+      "url": "https://www.sqlite.org/datatype3.html"
+    },
+    "wal": {
+      "label": "SQLite 3 · WAL",
+      "url": "https://www.sqlite.org/wal.html"
+    },
+    "date": {
+      "label": "SQLite 3 · Date and time",
+      "url": "https://www.sqlite.org/lang_datefunc.html"
+    },
+    "row": {
+      "label": "SQLite 3 · Rowid tables",
+      "url": "https://www.sqlite.org/rowidtable.html"
+    },
+    "fp": {
+      "label": "SQLite 3 · Floating point",
+      "url": "https://www.sqlite.org/floatingpoint.html"
+    },
+    "json": {
+      "label": "IETF · RFC 8259 第 6 节",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6"
+    },
+    "tz": {
+      "label": "IETF · RFC 3339 第 4 节",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-4"
+    }
+  }
+}
