@@ -4,6 +4,10 @@
 
 ## 怎样判断值得换
 
+### 2026-12-30　原生会话历史复核
+
+本机 Python 3.12 已有 python-zstandard 0.25.0。参照[增量解压接口](https://python-zstandard.readthedocs.io/en/latest/decompressor.html)和 [Python 3.14 起的标准库接口](https://docs.python.org/3/library/compression.zstd.html)。合成截断样本中原有流式读取可只返回完好的前半段。H29 改为逐帧检查 eof 并处理 unused_data，不新增插件依赖。当前实测环境为 Python 3.12，未声称标准库路径已实测。
+
 ### 2026-12-30　学习提示能否换一种交接格式
 
 参照[提示格式敏感性研究](https://arxiv.org/abs/2310.11324)，G53 预先固定交接表和逐条描述两种载体，提示之间逐条配对。核对 [Promptfoo 0.128.0 发布](https://github.com/promptfoo/promptfoo/releases/tag/0.128.0)、[断言说明](https://github.com/promptfoo/promptfoo/blob/main/site/docs/configuration/expected-outputs/index.md)及 [Inspect 的评分接口](https://inspect.aisi.org.uk/scorers.html)。二者可按程序实现确定性核对，本轮已有冻结样本、原生调用与独立判分入口，沿用 Python 标准库核对条件和缺失项，保留错误类别，不引入额外评测服务或模型裁判。未测第三方工具耗时。
