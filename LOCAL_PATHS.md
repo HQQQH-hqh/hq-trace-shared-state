@@ -10,6 +10,7 @@
 
 - 工作副本 `work\FLOW04-review-11\package`，归档 `outputs\HQ-Trace-FLOW04\Review-11`。原包 `dsh-hq-forensics-match-0.4.0-flow04-r01.learn.15.tgz`，1,155,684 字节，124 文件。摘要见[状态](STATE.md)。
 - `取证速查与时间差.html` 可断网使用，`取证字段库.json` 与共享条目相同。原 `取证速查.html` 继续保留。
+- 完整归档 `outputs\HQ-Trace-FLOW04\HQ-Trace-Review-11-learn.15.zip` 共 29 文件、1,246,203 字节，SHA-256 `e7766b5093f4cda39c4084e7d57d63a3042e6f5d2ca7f312df8c6404d2f7a59a`。`离线复算.py` 重新统计 G55 至 G63，加 `--node` 可重跑 242 组换算与字段库比对。私有复核仅存本机另目录。
 
 **2026-12-30 本机派工与分段复算**
 

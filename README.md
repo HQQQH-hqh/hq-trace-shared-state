@@ -4,7 +4,7 @@
 
 **接手顺序**　先读 [当前状态](STATE.md) 和 [协作规矩](PROTOCOL.md)，再读 [总计划与阶段进度](PLAN.md)。本机共享仓库可从 `D:\Desktop\hq-trace-shared-state` 进入。
 
-**2026-12-29 交接**　HQ 已安装 [Review-07 learn.11](PLUGIN.md)，日常运行按激活记录另核。Review-08 优先分析模型等待和复盘验证。只有 HQ 批准经验。
+**2026-12-30 交接**　HQ 最近确认日常运行 learn.11，候选 [Review-11 learn.15](PLUGIN.md) 已交付。可查[字段库](KNOWLEDGE.json)与[更新、验证办法](LEARNING.md)。只有 HQ 能批准经验。
 
 ## 要找师兄的插件或做功能矩阵
 
@@ -30,6 +30,7 @@
 | [PLUGIN.md](PLUGIN.md) | 插件用途、近期改动、模块和工具、验收边界、下一步。仓库只收文字交接，运行包在本机。 |
 | [LOCAL_PATHS.md](LOCAL_PATHS.md) | Windows 本机路径索引。查师兄原版、HQ 日常版、FLOW04 工作副本、交付源码和工具位置。 |
 | `EXPERIENCE.jsonl` | 经验库，一行一条 JSON，带状态字段。 |
+| `KNOWLEDGE.json` 和 `KNOWLEDGE_CHECKS.json` | 公开字段定义与独立存放的合成辨析。用 `python knowledge_check.py` 离线检查结构。 |
 | `EXPERIMENTS.md` | 实验账本：改了什么变量、用什么样本、指标、结论去留。 |
 | `PROTOCOL.md` | 四方协作规矩：谁能写什么、候选如何转正、什么绝不入仓。 |
 

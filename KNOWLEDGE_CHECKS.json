@@ -1,0 +1,211 @@
+{
+  "version": "2026-12-30.1",
+  "purpose": "公开字段定义的合成辨析，各条含成立示例与错误推断。仅限离线核对，不参与召回。",
+  "pairs": [
+    {
+      "id": "pc.evtx",
+      "example": "同一 Windows 日志内两条记录的 EventID 相同，EventRecordID 仍可能不同。",
+      "counterexample": "两台计算机的 EventRecordID 一样即可将两条 Windows 事件合为一次。"
+    },
+    {
+      "id": "pc.logged",
+      "example": "Windows 系统区 TimeCreated 与载荷中的业务发生时刻需要分开解释。",
+      "counterexample": "Windows 事件的 RawTime 没注明格式，也可一律当作 Unix 秒。"
+    },
+    {
+      "id": "pc.logon",
+      "example": "Windows 安全日志 4624 的 LogonType 为 10，属于远程交互登录。",
+      "counterexample": "Windows 安全日志 4624 的 LogonType 为 3，可以独立证实建立远程桌面会话。"
+    },
+    {
+      "id": "pc.spawn",
+      "example": "Windows 4688 新进程编号为 0x20，写成十进制是 32。",
+      "counterexample": "Windows 4688 的 CommandLine 为空，足以排除启动参数。"
+    },
+    {
+      "id": "pc.filetime",
+      "example": "两个正常 FILETIME 的数值相差 10000 个刻度，名义时差为一毫秒。",
+      "counterexample": "文件最后写入字段以 FILETIME 保存，故其实际测量误差不超过一百纳秒。"
+    },
+    {
+      "id": "pc.diskclock",
+      "example": "FAT 末次访问仅给出日期，无法据该字段还原具体小时。",
+      "counterexample": "只要知道 FAT 磁盘上的本地时钟值，不查时区也能唯一反推 UTC。"
+    },
+    {
+      "id": "pc.reg",
+      "example": "RegQueryInfoKeyW 返回的修改时间可能随键下某个值变化。",
+      "counterexample": "同一注册表键的十个值共用一个键修改时间，因而能据此确定是第五个值刚被改过。"
+    },
+    {
+      "id": "pc.chrome",
+      "example": "Chromium base::Time 与 FILETIME 的非空正常值表示同一时刻时，前者按微秒计，后者按百纳秒计。",
+      "counterexample": "Chromium base::Time 内部数值为零就能认定发生于 1601 年元旦。"
+    },
+    {
+      "id": "mem.list",
+      "example": "Volatility 3 在 Windows 的 pslist 和 psscan 采用不同的方法查找进程对象。",
+      "counterexample": "Windows psscan 独有的命中足以证明该进程在采集时仍活动。"
+    },
+    {
+      "id": "mem.addr",
+      "example": "比较 Volatility 3 Windows pslist 的两个偏移时，应当先查看列头的地址空间。",
+      "counterexample": "物理偏移与虚拟偏移换成十进制后相等即可认定是同一对象。"
+    },
+    {
+      "id": "mem.pid",
+      "example": "子进程比当前匹配父进程号的进程创建得早，需考虑 PID 复用。",
+      "counterexample": "同一台 Windows 计算机中同一 PID 一生只属于一个进程实例。"
+    },
+    {
+      "id": "mem.lifetime",
+      "example": "一份进程报告丢失了退出时间这一列，无法单凭该报告确定退出时刻。",
+      "counterexample": "进程报告的 ExitTime 内容损坏可以证明该进程尚未退出。"
+    },
+    {
+      "id": "mem.tree",
+      "example": "Windows pstree 中的层级关系可作为核对进程来源的线索。",
+      "counterexample": "只知道两个进程在 Windows pstree 中为父子，就能唯一指认是哪一个读取了文档。"
+    },
+    {
+      "id": "mem.handle",
+      "example": "Windows handles 报告的授权访问掩码可用于判断句柄获授了哪些权限。",
+      "counterexample": "在内存中找到带读权限的文件句柄就证明文件正文已被读取。"
+    },
+    {
+      "id": "phone.call",
+      "example": "Android 通话记录中 DATE 与 LAST_MODIFIED 相异仍可对应同一次通话。",
+      "counterexample": "Android 通话记录的 DATE 为 1700000000000，应按照自 1970 年起的整秒解释。"
+    },
+    {
+      "id": "phone.duration",
+      "example": "Android 标准通话日志 DURATION 为 65 代表六十五秒。",
+      "counterexample": "Android 标准通话日志仅有 DURATION 为零便可判断用户主动拒接。"
+    },
+    {
+      "id": "phone.media",
+      "example": "Android MediaStore 的 DATE_ADDED 与 DATE_MODIFIED 都按 Unix 秒解释。",
+      "counterexample": "Android MediaStore 的入库时刻必然就是相机按下快门的时刻。"
+    },
+    {
+      "id": "phone.taken",
+      "example": "Android MediaStore 的 DATE_TAKEN 比 DATE_ADDED 多三位可能仅由单位不同造成。",
+      "counterexample": "图像 EXIF 只记录本地拍摄时间且没有时区，也必然能唯一还原 UTC。"
+    },
+    {
+      "id": "phone.sms",
+      "example": "Android 标准短信数据中的 DATE_SENT 与 DATE 对应的时间角色不同。",
+      "counterexample": "第三方短信导出有一列 DATE，单凭名称就能断定和 Android 标准短信的字段有同样单位和含义。"
+    },
+    {
+      "id": "phone.clock",
+      "example": "同一次开机期间如有深度睡眠，Android elapsedRealtime 的增量可大于 uptimeMillis 的增量。",
+      "counterexample": "知道 Android uptimeMillis 当前读数就能确定当前公历日期。"
+    },
+    {
+      "id": "phone.apple",
+      "example": "CFAbsoluteTime 等于负一可表示 Apple 参考日期前一秒。",
+      "counterexample": "只要源于 iOS，任何数值型日期字段就都应从 2001 年开始计秒。"
+    },
+    {
+      "id": "server.status",
+      "example": "Apache 2.4 发生内部重定向后，%s 与 %>s 有可能输出不同的值。",
+      "counterexample": "Apache 2.4 发生内部重定向后，%s 的定义是最终请求状态。"
+    },
+    {
+      "id": "server.size",
+      "example": "Apache 2.4 响应体大小为零时，%b 与 %B 的输出字符可不同。",
+      "counterexample": "Apache 2.4 的 %B 可直接当成包含响应头的实发网络字节数。"
+    },
+    {
+      "id": "server.duration",
+      "example": "Apache 2.4 的 %D 记录 125000，表示用时 0.125 秒。",
+      "counterexample": "Apache 2.4 的 %T 缺省按毫秒记录。"
+    },
+    {
+      "id": "server.peer",
+      "example": "Apache 启用客户端地址改写后，%a 和 %{c}a 可以不同。",
+      "counterexample": "Apache 日志里的 %{c}a 必然是代理链最初发起者。"
+    },
+    {
+      "id": "server.uri",
+      "example": "nginx 内部重定向后，$request_uri 和 $uri 可能指向不同路径。",
+      "counterexample": "只有 nginx 的 $uri 即可精确重建最初的全部查询参数。"
+    },
+    {
+      "id": "server.bytes",
+      "example": "nginx 的 $body_bytes_sent 不计响应头。",
+      "counterexample": "nginx 的 $request_length 记录发给客户端的响应体字节数。"
+    },
+    {
+      "id": "server.elapsed",
+      "example": "nginx 的 $request_time 为 0.120 表示用时一百二十毫秒。",
+      "counterexample": "nginx 的 $msec 以整数毫秒为数值单位。"
+    },
+    {
+      "id": "server.realip",
+      "example": "nginx realip 模块生效时，$realip_remote_addr 可用于核对改写前的地址。",
+      "counterexample": "只有改写后的客户端地址便能恢复每一跳代理的身份。"
+    },
+    {
+      "id": "server.systemd",
+      "example": "journal 的 __REALTIME_TIMESTAMP 与来源声明的事件发生时间可能不同。",
+      "counterexample": "journal 跨两次启动的 __MONOTONIC_TIMESTAMP 可直接相减得到壁钟间隔。"
+    },
+    {
+      "id": "server.inode",
+      "example": "Linux 中只修改文件元数据也可能改变 ctime。",
+      "counterexample": "Linux statx 缺少 btime 时即可将 ctime 视为创建时间。"
+    },
+    {
+      "id": "server.proc",
+      "example": "Linux 进程 stat 第 22 字段的时基还需要每秒滴答数。",
+      "counterexample": "Linux 进程 stat 第 22 字段是 Unix 时间秒值。"
+    },
+    {
+      "id": "net.frame",
+      "example": "同一帧 frame.len 为 1500 而 frame.cap_len 为 96 可以由采集截断解释。",
+      "counterexample": "当 frame.cap_len 为 96 且帧长为 1500 时，仅靠这帧已捕获的字节可证实最后一百字节的具体内容。"
+    },
+    {
+      "id": "net.iface",
+      "example": "Wireshark 的 frame.time_epoch 记录采集侧的到达时间。",
+      "counterexample": "来自两个不同抓包文件的 frame.interface_id 都等于一，可以证明它们来自同一块网卡。"
+    },
+    {
+      "id": "net.dns",
+      "example": "DNS 应答中的 dns.response_to 指向对应查询帧。",
+      "counterexample": "一条 DNS 成功解析记录就能证明浏览器已经加载目标网页。"
+    },
+    {
+      "id": "common.tz",
+      "example": "2024 年元旦 00 时 10 分，偏移为正八小时，换为 UTC 是上一年末日 16 时 10 分。",
+      "counterexample": "只凭没有偏移的当地日期时间字符串，总能唯一确定对应 UTC 时刻。"
+    },
+    {
+      "id": "common.wal",
+      "example": "SQLite 已提交的记录仍可能只在同源 WAL 中，尚未回写主库。",
+      "counterexample": "只交付 SQLite 主库且查询空，就可以排除同一快照的 WAL 中有相关已提交记录。"
+    },
+    {
+      "id": "common.types",
+      "example": "同为 SQLite INTEGER 的两个值，一个可存标识，另一个可存时间。",
+      "counterexample": "只知道普通 SQLite 表中列声明为 INTEGER 就能认定数值采用 Unix 毫秒。"
+    },
+    {
+      "id": "common.date",
+      "example": "SQLite 的 unixepoch 修饰符以秒解释 Unix 时间输入。",
+      "counterexample": "SQLite 的 auto 修饰符能对 1970 年最初六十三天的所有 Unix 秒值正确消歧。"
+    },
+    {
+      "id": "common.integer",
+      "example": "整数 9007199254740993 经普通双精度 JSON 数值处理有丢失低位的风险。",
+      "counterexample": "已被双精度舍入的长整数，事后改存十进制字符串就能还原原始低位。"
+    },
+    {
+      "id": "common.row",
+      "example": "SQLite 普通 rowid 表的 INTEGER PRIMARY KEY 可以作为 rowid 的别名。",
+      "counterexample": "两个不同快照里行号相同，即可断定始终是同一笔业务。"
+    }
+  ]
+}
