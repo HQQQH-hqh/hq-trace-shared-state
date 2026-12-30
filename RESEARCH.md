@@ -4,6 +4,10 @@
 
 ## 怎样判断值得换
 
+### 2026-12-30　学习提示能否换一种交接格式
+
+参照[提示格式敏感性研究](https://arxiv.org/abs/2310.11324)，G53 预先固定交接表和逐条描述两种载体，提示之间逐条配对。核对 [Promptfoo 0.128.0 发布](https://github.com/promptfoo/promptfoo/releases/tag/0.128.0)、[断言说明](https://github.com/promptfoo/promptfoo/blob/main/site/docs/configuration/expected-outputs/index.md)及 [Inspect 的评分接口](https://inspect.aisi.org.uk/scorers.html)。二者可按程序实现确定性核对，本轮已有冻结样本、原生调用与独立判分入口，沿用 Python 标准库核对条件和缺失项，保留错误类别，不引入额外评测服务或模型裁判。未测第三方工具耗时。
+
 ### 2026-12-29　DSH 首次返回与完整回查
 
 上游快照 `c66d095` 的[默认组合](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/bundle/base/cordis.patch.yml#L460)配置 12,500 个估计 token。[文本估算](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/llm/token-meter/src/estimate.ts#L13-L53)对单块用长度除以四上取整再加四。[溢出处理](https://github.com/deepseek-ai/deepseek-harness/blob/c66d0951286d8351e85186dc50d660ae2703ba4c/packages/spill/spill-policy/src/index.ts#L95-L119)在结果超过预算时保留首尾并提供本地路径。因而本机单文本上限为 49,984 个 UTF-16 单元，H17 已独立核对。只适用于当前输出类型和默认宿主条件。
