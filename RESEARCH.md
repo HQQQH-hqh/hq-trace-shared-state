@@ -4,6 +4,16 @@
 
 ## 怎样判断值得换
 
+### 2027-01-01　局部离线复核的部署选择
+
+**先比较什么。** 现有改答复验、只读取数与有效提交保持原样。拟把单题、来源行、必要的字段说明与允许的未决状态单独交给本地推理，先观察值、来源和无依据作答，再比较首个可用结果、完整耗时、峰值内存和读盘。是否采用仍待本机同题对照。H47 是历史用量核对，G80 至 G82 是原网关上的合成题基线，都没有运行本地千问。见[实验账本](EXPERIMENTS.md)。
+
+**模型。** [Qwen4-35B-A3B 模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)标注主干 35B，每步激活约 3B，另有约 20B n-gram 嵌入与 2B 多 token 预测部分。不能用激活量估算整包大小。[Unsloth UD-Q4_K_M 两片](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_M)合计约 35.2 GB。[社区文件头分析，4e69bb9](https://github.com/OdeenChang/qwen4-local-fit/blob/4e69bb99d4e7540a4d4fe78aa7e87b67bb91779a/data.js#L1355-L1365)列出的主干约 23.65 GB、嵌入表约 11.52 GB。后者可按需读取。数字是该量化文件的构成，实际常驻量和速度须测。首个低成本候选是 [Qwen3.5-4B 的 Q4_K_M](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main)，约 2.74 GB，单会话、纯文本、短输入。[9B 的相同量化](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/main)约 5.68 GB，可在小模型出现可复核的理解错误时作对照。参数量和量化位数都不能代替取证判断。
+
+**推理实现。** [llama.cpp v1.3.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0)更新专家缓存、预热和自动适配。[服务参数](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)与[专家缓存](https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md)支持将部分权重留在主机、缓存常用专家、按需读取大张量。先看冷启动、换新输入及缓存复用三种时延，模型和检材应分开观察读盘。[社区八 GB 案例](https://github.com/ggml-org/llama.cpp/discussions/35718)涉及另一份量化文件与设备，不引用其速度作本机成绩。[KTransformers 的 Qwen4 实现](https://github.com/kvcache-ai/ktransformers/blob/main/doc/en/Qwen4-35B-A3B.md)示例以 KT、SGLang 与 BF16 或 FP8 专家为基础，主机内存和环境要求较高，暂缓。可用 [LM Studio 的内存预估](https://lmstudio.ai/docs/cli/load)初筛，也可用 [Ollama 的上下文配置](https://docs.ollama.com/context-length)固定比较条件，须记录真正加载的窗口。[Fiddler](https://arxiv.org/abs/2402.07033)与 [MoE-Infinity](https://arxiv.org/abs/2401.14361)支持研究计算与权重传输的取舍。[长上下文位置研究](https://aclanthology.org/2024.tacl-1.9/)提示复核时要换序，不因可读入长文本就认定能可靠利用。
+
+**播报与续题。** [OpenCode 插件](https://opencode.ai/docs/plugins/)、[用户级规则](https://opencode.ai/docs/rules/)和[模型服务配置](https://opencode.ai/docs/providers/)分开管理。本轮静态审阅的是播报与自动续题机制。可借鉴及时显示和中断后继续，保留现有原生结果，不移植全局规则或常驻监听。只按题号和时分秒汇总会混淆场次、跨日修订及撤回状态。用户能看见的进度宜来自本次有效回执，是否继续应核对任务状态和剩余题目。外部展示工具和题面变化都不能单独证明底层模型提速。
+
 ### 2026-12-30　误拒、字段查阅与替代工具
 
 [经验跟随研究](https://arxiv.org/abs/2505.16067)讨论错误经验累积与不适用经验，另有[子任务迁移研究](https://arxiv.org/abs/2608.20274)比较不同的归纳粒度。对照 [DSPy 的筛选实现](https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/bootstrap.py)，本轮选择自己复算事实、盲测后再展示候选。把整段经验放入新题可能增加无关条件，具体影响见 G64 至 G69。只用于提出可反驳的假设。
