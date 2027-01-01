@@ -4,6 +4,31 @@
 
 ## 怎样判断值得换
 
+### 2027-01-01　方法批准与专家代理的作用
+
+**HQ 提问，GPT 只读调研。** 现行批准权来自[项目约定](PROTOCOL.md)，不属于模型学习的技术前提。自动复盘可以产生和比较候选。批准回答的是某个修订可否在未来匹配的场景主动提示。它不训练模型、不认证某条结论，也不授权额外操作。此处没有改变审批、派工或运行方式。
+
+**共享记录与本机记录分开。** [共享候选](EXPERIENCE.jsonl)现有八条，均未批准。插件另有本机复盘和提示记录，不能把八条换算成结果页有八项待办。查阅字段资料与改进取数程序另行验证。以 H31 为例，进程报告的空退出栏、未知时间和时区处理可以通过程序改进，归纳出的 exp-0007 仍是候选。G62 的合成判断只给必要条件为 48/48，另加生成技巧为 46/48，出现两次误拒，未合入。验证先查效果，批准决定使用范围。见[实验账本](EXPERIMENTS.md)。
+
+静态核对 Review-07 learn.11 和 Review-12 learn.16 两份交付工作副本。后者 `r16/flow04-learn.js` 第 605 至 673、754 至 819 行显示，封卷后筛查和复验通过才可能出现本机候选。HQ 确认具体修订后，后续同构建新场次还要匹配工具、条件与当前状态，原始回执优先。这些提示只帮助选择方法，不能当作证据。旧版手动查询另走 `flow02-experience.js`，不能当作这条主动提示链。未检查日常运行数据。
+
+| 相近做法 | 解决哪一步 |
+| --- | --- |
+| [Cursor 1.2 发布说明](https://cursor.com/changelog/1-2) | 历史版本为后台生成的记忆加入用户确认 |
+| [Hermes Agent 1.1.2 技能](https://github.com/NousResearch/hermes-agent/blob/v1.1.2/apps/docs/content/en/user-guide/features/skills.md#gating-agent-skill-writes-skillswrite_approval)与[记忆](https://github.com/NousResearch/hermes-agent/blob/v1.1.2/apps/docs/content/en/user-guide/features/memory.md#controlling-memory-writes-write_approval) | 两项写入审批分别可选，默认关闭。开启后允许先审阅技能变更再写入 |
+| [GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) | 使用仓库记忆时核对引用与当前分支。该判断也会出错 |
+| [阿里巴巴 skill-up 1.1.0](https://github.com/alibaba/skill-up/blob/v1.1.0/README.md) | 对同一批样例比较有无技能的表现。可借鉴对照方式，实测与授权分别记录 |
+
+**专家能力和增派队员分开考察。** “你是某领域专家”只改变提示。[九模型、二十七项任务的角色提示研究](https://arxiv.org/abs/2508.19764v1)发现效果随模型和细节变化。原队员可以按需查字段定义、操作方法和反例。确需独立查证时，[OpenCode](https://opencode.ai/docs/agents/) 和 [Claude Code](https://code.claude.com/docs/en/sub-agents) 的子代理可用单独的上下文和指定工具。[DSH 上游参考](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/packages/subagent/tool-subagent/README.md)还区分子代理预设与模型选择。[Qwen4 模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)所说的混合专家是模型内部按词元选择的计算模块，与队员数量无关。
+
+在两份交付副本中，`r16/match-control.js` 第 285 至 337 行通过 `planMaterials` 按检材派工，再由 `buildWorkerPrompt` 生成任务说明。此处未逐领域指定不同模型或专家预设。队员名称体现来源，不能证明经过独立专业训练。
+
+[数字取证 AutoGen 框架论文](https://forensicsandsecurity.com/publications/DigitalForensicsAutoGenAI.pdf)按协调、翻译任务、执行和报告分工，未证明按四个取证领域常驻四名队员更好。[BenchAgent v2，表 2](https://arxiv.org/html/2606.05670v2)在十项通用基准上固定 GPT-4.1 和工具、评分接口，每种配置每轮 3,302 个样例，重复三轮。六种多代理流程中仅 EvoAgent 的汇总准确率高于单代理，76.65% 至 79.70%，记录的词元用量为 1.27 倍。其余五种均低于单代理。词元开销不等，不能外推为取证成绩或最佳人数。
+
+**研究取舍。** [跨任务技能迁移研究 v2](https://arxiv.org/abs/2608.20274v2)支持优先考察可复用的小步骤。举例说，按主记录汇总金额时，先核每条主记录在连接后出现几次，再用两笔同额记录检验有无误去重。原队员可以直接查这些边界。另起会话的价值在于独立来源、不同方法或不看初稿先复核。两个队员重复同一份结果不能增加独立证据。
+
+待恢复实操后，联网与纯本地各自比较原队员、仅加角色称呼、原队员按需取得专业资料与工具、另开具备相同资料和工具的独立队员。固定检材、模型、可用证据、权限和预算，保留原样重跑。分别核有据答对、新增错误、误拒、首条有据正确答复、封卷时间和资源。收益只出现在资料和工具环节时，保留给原队员即可。
+
 ### 2027-01-01　联网与纯本地分别研究
 
 见[同一模型为什么会有不同表现](MODEL_RESEARCH.md)。联网先区分模型服务、接口、缓存和多轮等待。纯本地先区分权重、模板与解析、可用窗口和断网依赖。两条路线共用取证核对标准，各自完成全程。文献、社区测速和项目历史数据分别列出。本轮未作新实验。
